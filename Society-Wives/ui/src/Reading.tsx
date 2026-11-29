@@ -4,6 +4,7 @@ import { Archive, assetUrl, episodePath, peopleOrder, openPage, titleCase, useDa
 import Home from './Home';
 import Episode05Wives from './Episode05Wives';
 import Episode0607Ankita from './Episode0607Ankita';
+import Taniya07Reading from './Taniya07Reading';
 type Props={character:string;scene:string|null;episode?:string|null};
 
 function Episode02Reading({character,scene}:Props){
@@ -566,5 +567,5 @@ function Episode04BReading(props:Props){
 
 export default function Reading(props:Props){
  const episode=['06','07'].includes(props.episode||'')?props.episode!:props.episode==='05'?'05':props.episode==='04B'?'04B':(props.episode==='04A'||props.episode==='04')?'04A':['01','02','03'].includes(props.episode||'') ? props.episode! : '01';
- return <>{episode==='01'?<Home scene={props.scene}/>:episode==='03'?<Episode03Reading {...props}/>:episode==='04A'?<Episode04Reading {...props}/>:episode==='04B'?<Episode04BReading {...props}/>:episode==='05'?<Episode05Wives character={props.character} scene={props.scene}/>:episode==='06'||episode==='07'?<Episode0607Ankita episode={episode} character={props.character} scene={props.scene}/>:<Episode02Reading {...props}/>}</>;
+ return <>{episode==='01'?<Home scene={props.scene}/>:episode==='03'?<Episode03Reading {...props}/>:episode==='04A'?<Episode04Reading {...props}/>:episode==='04B'?<Episode04BReading {...props}/>:episode==='05'?<Episode05Wives character={props.character} scene={props.scene}/>:episode==='07'&&props.character==='taniya'?<Taniya07Reading scene={props.scene}/>:episode==='06'||episode==='07'?<Episode0607Ankita episode={episode} character={props.character} scene={props.scene}/>:<Episode02Reading {...props}/>}</>;
 }
