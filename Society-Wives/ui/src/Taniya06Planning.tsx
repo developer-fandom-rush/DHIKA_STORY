@@ -36,14 +36,6 @@ export default function Taniya06Planning(){
     <p className="source-note">Detailed author-worked beats and concept images: <a href="https://docs.google.com/document/d/1oitHtN4K_O7OTP_aciNcN7bB9LMMpH-OspHLX4v9MAk/edit?tab=t.bqejtl1pg9w0" target="_blank" rel="noreferrer">Taniya × Vivek master document · Tab 12 ↗</a>. This UI is the plot/continuity view, <strong>not the published prose Reader</strong>.</p>
     <p><button className="button subtle" type="button" onClick={()=>openPage('sw-timeline',{date:'2026-01-04'})}>See Day 2 stop in Global Timeline →</button></p>
    </section>
-   <section className="episode-plan-card" id="taniya-chotu-replanning">
-    <h2>Next discussion · Taniya × Guddu, then Punit</h2>
-    <p>After Day 1–2's new romantic history and the pending Day 3 session, Taniya's choices and expectations for both Chotu visitors need re-planning. <strong>Do not simply recycle the old two reversals.</strong></p>
-    <p><strong>Author-directed structure stays:</strong> same Tower C home; <strong>Guddu (society helper) first</strong>; he leaves completely before <strong>Punit (CA-office junior)</strong> visits alone. Original maroon-and-gold outfit for the two evening encounters; no overlap, invented work errands or shared private knowledge.</p>
-    <p><strong>Date is not locked:</strong> Wednesday <strong>7 January</strong> is a candidate; the older Google Doc suggested Saturday 10 January. Weekday CA shift, independent visitor availability and Soniya/Rahul return must be reconciled. Neither kiss nor other physical outcome is approved for these solo visits yet.</p>
-    <p className="source-note">Original solo-visit working setup: <a href="https://docs.google.com/document/d/1oitHtN4K_O7OTP_aciNcN7bB9LMMpH-OspHLX4v9MAk/edit?tab=t.yjpo692qldcn" target="_blank" rel="noreferrer">Taniya × Guddu/Punit · Tab 11 ↗</a>.</p>
-    <p><button className="button subtle" type="button" onClick={()=>openPage('sw-timeline',{date:'2026-01-07'})}>See Chotu re-plan marker in Global Timeline →</button></p>
-   </section>
    {plan.authorApproval20261127&&<section className="episode-plan-card" id="tan06-author-approved-pair-logic">
     <h2>Approved pair logic · separate purposes and reactions</h2>
     <p><strong>Approval scope:</strong> {plan.authorApproval20261127.scope}</p>
