@@ -24,7 +24,7 @@
     "EP06/07 Ankita working reader is now navigable from mapped 2026-01-03 through 2026-01-07 Global Timeline entries. Reader source episode-06-ankita-reader-working.json and episode-07-ankita-reader-working.json. Two Jan7 kiss scenes have been written for REVIEW, not final/frozen; no first formal tuition held as of Jan7.",
     "EP07 Rinku author-approved storyboard source: Society-Wives/EP07-Ankita-Rinku-Part02-09Jan-Approved-Storyboard.md; dated Fri 9 Jan 2026 11:00–12:20, with four new household absences and 13 beats. Prior Wed7 evening Rinku event was withdrawn. User-approved plot does not mean Grok full prose has been authored.",
     "Shreya Chotu Jan6-7 solo structure is author-approved; time/dress/addresses only proposed, not canon. Undated future joint Keshav+Chintu hold added. Source Shreya-Chotu-Solo-Jan06-07-and-Joint-Future-Approved-Concept.md. Do not alter earlier Shreya source scenes.",
-    "2026-11-29: Taniya × Vivek author revision recorded without changing older EP06 manuscript: Jan3 Day1 first passionate kiss in Google Docs Tab12 working plot; Jan4 Day2 author-stopped after Beat02 at ~05:12, older 05:45 planned workout not inferred as performed; Jan5 Day3 05:00–05:45 remains EDITOR-PROPOSED/UNWRITTEN, followed by author-directed CLASSES PAUSED from Jan6 until next explicit decision. Previous Day4–Day15 daily lessons now ideas only, NOT bookings. Taniya × Guddu/Punit later solo visits remain under review, Jan7 merely candidate, earlier Tab11 Jan10 candidate not locked; no new Chotu physical outcome committed."
+    "2026-11-29: Taniya × Vivek author revision recorded without changing older EP06 manuscript: Jan3 Day1 first passionate kiss in Google Docs Tab12 working plot; Jan4 Day2 author-stopped after Beat02 at ~05:12, older 05:45 planned workout not inferred as performed; Jan5 Day3 05:00–05:45 remains EDITOR-PROPOSED/UNWRITTEN, followed by author-directed CLASSES PAUSED from Jan6 until next explicit decision. Previous Day4–Day15 daily lessons now ideas only, NOT bookings."
   ],
   "events": [
     {
@@ -4544,43 +4544,6 @@
         "PAUSE_POLICY_ONLY__NO_PERSON_MEETING",
         "NO_VIVEK_SESSIONS_FROM_JAN06_UNTIL_AUTHOR_RESUMES",
         "WORKING_15DAY_INDEX_SUPERSEDED_AS_BOOKING"
-      ]
-    },
-    {
-      "storyDay": null,
-      "subtitle": null,
-      "mentions": [],
-      "id": "tan07-guddu-punit-two-solos-unlocked",
-      "date": "2026-01-07",
-      "sort": "18:00",
-      "start": null,
-      "end": null,
-      "timeLabel": "7 Jan candidate · hours not booked",
-      "title": "Taniya × Guddu / Punit · two separate solo encounters to re-plan",
-      "lead": "Taniya",
-      "characters": [
-        "Taniya",
-        "Guddu",
-        "Punit"
-      ],
-      "episode": "07 plot",
-      "scene": "TANIYA-CHOTU-SOLO-REVIEW",
-      "kind": "planned",
-      "state": "review",
-      "status": "NEXT DISCUSSION · DATE / TIMES / ACTIONS NOT APPROVED",
-      "detail": "Re-plan using Taniya's updated Jan 3 first kiss and Jan 4 kissing-preferences/initiative, with Day 3 provisional and Vivek classes paused afterward. Keep the author's fixed STRUCTURE: Taniya's Tower C home, original maroon-and-gold evening outfit, Guddu society Chotu first, Guddu departs completely, then Punit CA-office junior separately. Neither knows the other's visit. Jan 7 is a candidate (older Tab 11 candidate Jan 10); Wednesday CA duties, Soniya/Rahul return and both visitors' availability need verification. No guest time, kiss or sexual outcome is invented as approved.",
-      "source": "Google Docs Tab 11 (solo-visit setup) + Tab 12 (Vivek continuity)",
-      "reader": {
-        "type": "sw-plan",
-        "character": "taniya",
-        "part": "06",
-        "scene": "taniya-chotu-replanning"
-      },
-      "flags": [
-        "EDITOR_CANDIDATE_DATE__NOT_AUTHOR_LOCKED",
-        "NO_TIMED_BOOKING",
-        "NO_CHOTU_OUTCOME_ASSUMED",
-        "WEEKDAY_OFFICE_AND_HOME_PRIVACY_OPEN"
       ]
     }
   ],
