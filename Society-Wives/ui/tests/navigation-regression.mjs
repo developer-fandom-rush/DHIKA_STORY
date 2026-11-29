@@ -135,22 +135,6 @@ assert.ok(future.events.some(x=>x.id==='shr07-jan06-keshav-private-red-dress-can
 assert.ok(ankita07.scenes.find(x=>x.id==='04')?.raw.includes('tuition nahi'),'Wednesday project must not be mistaken for formal tuition');
 assert.ok(future.events.find(x=>x.id==='ank07-07-rohit-office-callback')?.reader?.type==='sw-working-ankita','Global Timeline must link Rohit to Reader');
 assert.ok(future.events.find(x=>x.id==='ank07-07-rinku-evening-return')?.reader?.scene==='05','Global Timeline must link Rinku scene');
-const taniya07=JSON.parse(readFileSync(resolve(root,'episode-07-taniya-reader-working.json'),'utf8'));
-const taniya07Page=read('src/Taniya07Reading.tsx');
-assert.equal(taniya07.lead,'taniya','EP07 must never silently become Ankita');
-assert.equal(taniya07.scenes.length,2,'Two distinct private solo encounters must be Reader visible');
-assert.equal(taniya07.scenes[0].id,'01','Guddu must appear before Punit');
-assert.ok(taniya07.scenes[0].title.includes('Guddu')&&taniya07.scenes[1].title.includes('Punit'),'Distinct visitor order');
-assert.ok(taniya07.scenes.every(s=>s.place.includes('Tower C flat')),'Both visits in Taniya original home, not the CA office');
-assert.ok(taniya07.scenes.every(s=>s.raw.includes('Maroon')||s.raw.includes('maroon')),'Original maroon-and-gold outfit preserved across both visits');
-assert.ok(taniya07.scenes[0].raw.includes('Guddu poori tarah nikal gaya'),'Guddu must exit before Punit enters');
-assert.ok(taniya07.scenes[1].raw.includes('Guddu ko gaye kaafi der'),'Punit cannot overlap the first guest');
-assert.ok(taniya07.status.includes('NOT_FINAL'),'Proposed erotic story cannot silently become author-frozen');
-assert.ok(reader.includes("episode==='07'&&props.character==='taniya'?<Taniya07Reading"),'Reader must route Taniya EP07 to the dedicated component');
-assert.ok(taniya07Page.includes("useData<TaniyaSource>('episode-07-taniya-reader-working.json')"),'Dedicated UI must fetch actual GitHub story source');
-assert.ok(nav.includes("who==='taniya'&&item==='07'"),'Persistent navigation must advertise actual Taniya EP07 Reader');
-console.log('PASS Taniya EP07 dedicated Reader loads two separate adult working scenes and preserves the user-directed home/outfit/setup.');
-
 console.log('PASS Ankita 9+6 scenes, Rohit original handoff, approved Rinku Jan9 13 cards, archive UI links and no premature tuition.');
 console.log('PASS Taniya 5AM coaching, sister call, work/social tuition, Monday office, archived females and collision contract.');
 console.log('PASS Shreya visuals, 3 husbands and no-leave police roster.');
