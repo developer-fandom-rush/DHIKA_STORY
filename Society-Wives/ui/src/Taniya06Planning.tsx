@@ -11,7 +11,7 @@ export default function Taniya06Planning(){
  return <main className="page-width" id="taniya-episode06-plot">
   <header className="section-intro"><span className="eyebrow">Society Wives · Story Plot · Episode 06</span>
    <h1>Taniya · 3–5 January · Trainer, study groups &amp; CA office</h1>
-   <p>Plot-only working handoff: Friday Episode 05 is preserved exactly. Saturday 5:00 AM Vivek Rao visit, Soniya's call and Karan's independent request; Sunday separately motivated Karan–Aman finance teaching with an approved stole-slip beat, and Shivani-referred Ayaan–Armaan's first diagnostic meeting. Monday returns to CA work. Scene beats are author-approved; clocks remain editorial and no final prose is claimed.</p>
+   <p>Working Episode 06 schedule, updated with Taniya × Vivek's author-directed Day 1 first kiss, Day 2 Beat 02 stopping point, Day 3 pending morning session and the class break after it. The older EP06 beat sheet remains available below as historical planning, not automatically completed prose. Karan–Aman and Ayaan–Armaan study threads remain separate and unchanged.</p>
   </header>
   <div className="chapter-controls">
    <button className="button primary" type="button" onClick={()=>openPage('sw-timeline',{date:'2026-01-03'})}>Global Timeline · 3 Jan →</button>
@@ -27,6 +27,23 @@ export default function Taniya06Planning(){
     <p>Uncle and Gopal discoveries in Episode 05 were real. The later Gopal/Mahendra continuation was a dream. No separate Uncle fantasy is written into Saturday's first scene. Taniya remains Aditya's fiancée, not his wife.</p>
     <p>Vivek Rao (30, trainer) and Vivek Suri (55, CA senior partner) are distinct adults. Their appointments remain separate.</p>
    </section>
+   <section className="episode-plan-card" id="taniya-vivek-current-continuity">
+    <h2>Latest continuity · Vivek Day 1–3, then training break</h2>
+    <p><strong>Saturday 3 January — Day 1:</strong> Taniya and Vivek's first passionate kiss is an author-directed working-plot addition. Private-clothing/fitness source setup remains; no other sexual action is inferred from the first kiss.</p>
+    <p><strong>Sunday 4 January — Day 2:</strong> Saved working scene ends after <strong>Beat 02 at approximately 05:12 AM</strong>. Beat 01 is the greeting kiss. Beat 02 compares a brief kiss with a longer mutual kiss and Taniya initiates and states her preference. The generated visual references and conversation are preserved in the linked Google Doc. Previously proposed Beats 03–07 are <strong>not completed scenes</strong>; the older 05:45 training slot below is historical, not an extra encounter.</p>
+    <p><strong>Monday 5 January — Day 3:</strong> Existing 05:00–05:45 AM training slot and the editor-proposed “Morning Secret” direction remain <strong>unwritten / open for approval</strong>. Do not treat its suggested kissing, outfit or routine as an already completed event.</p>
+    <p><strong>From Tuesday 6 January:</strong> <strong>Classes on break until the author decides when and how they resume.</strong> The old Day 4–15 working titles are future ideas, <strong>not appointments</strong>. No automatic daily Vivek visit is scheduled.</p>
+    <p className="source-note">Detailed author-worked beats and concept images: <a href="https://docs.google.com/document/d/1oitHtN4K_O7OTP_aciNcN7bB9LMMpH-OspHLX4v9MAk/edit?tab=t.bqejtl1pg9w0" target="_blank" rel="noreferrer">Taniya × Vivek master document · Tab 12 ↗</a>. This UI is the plot/continuity view, <strong>not the published prose Reader</strong>.</p>
+    <p><button className="button subtle" type="button" onClick={()=>openPage('sw-timeline',{date:'2026-01-04'})}>See Day 2 stop in Global Timeline →</button></p>
+   </section>
+   <section className="episode-plan-card" id="taniya-chotu-replanning">
+    <h2>Next discussion · Taniya × Guddu, then Punit</h2>
+    <p>After Day 1–2's new romantic history and the pending Day 3 session, Taniya's choices and expectations for both Chotu visitors need re-planning. <strong>Do not simply recycle the old two reversals.</strong></p>
+    <p><strong>Author-directed structure stays:</strong> same Tower C home; <strong>Guddu (society helper) first</strong>; he leaves completely before <strong>Punit (CA-office junior)</strong> visits alone. Original maroon-and-gold outfit for the two evening encounters; no overlap, invented work errands or shared private knowledge.</p>
+    <p><strong>Date is not locked:</strong> Wednesday <strong>7 January</strong> is a candidate; the older Google Doc suggested Saturday 10 January. Weekday CA shift, independent visitor availability and Soniya/Rahul return must be reconciled. Neither kiss nor other physical outcome is approved for these solo visits yet.</p>
+    <p className="source-note">Original solo-visit working setup: <a href="https://docs.google.com/document/d/1oitHtN4K_O7OTP_aciNcN7bB9LMMpH-OspHLX4v9MAk/edit?tab=t.yjpo692qldcn" target="_blank" rel="noreferrer">Taniya × Guddu/Punit · Tab 11 ↗</a>.</p>
+    <p><button className="button subtle" type="button" onClick={()=>openPage('sw-timeline',{date:'2026-01-07'})}>See Chotu re-plan marker in Global Timeline →</button></p>
+   </section>
    {plan.authorApproval20261127&&<section className="episode-plan-card" id="tan06-author-approved-pair-logic">
     <h2>Approved pair logic · separate purposes and reactions</h2>
     <p><strong>Approval scope:</strong> {plan.authorApproval20261127.scope}</p>
@@ -35,7 +52,8 @@ export default function Taniya06Planning(){
     <p><strong>Ayaan &amp; Armaan:</strong> {plan.authorApproval20261127.ayaanArmaan}</p>
    </section>}
    <section className="episode-plan-card" id="tan06-three-days">
-    <h2>Three-day scene/beat sheet</h2>
+    <h2>Original three-day source beat sheet (older Vivek outline)</h2>
+    <p className="muted">This section preserves the older Episode 06 source. For Vivek's current first-kiss, Day 2 stop point, Day 3 open status and class break, use the latest-continuity card above instead.</p>
     {['2026-01-03','2026-01-04','2026-01-05'].map((d,i)=><details className="episode-outline" key={d} open={i===0}>
      <summary><strong>{displayDate(d)}</strong> · {plan.scenes.filter(x=>x.date===d).length} scene markers</summary>
      {plan.scenes.filter(x=>x.date===d).map(s=><article className="encounter-card" key={s.id} id={s.id}>
