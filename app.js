@@ -200,7 +200,8 @@ function reader(){
  const q=el("reader-find").value.trim();
  el("reader-number").textContent=ep.id;el("reader-title").textContent=ep.title;
  el("reader-detail").textContent=ep.passages.length+" original paragraphs · "+ep.parts+" parts · exact Google Docs text";
- el("reader-body").innerHTML=ep.passages.map(p=>{
+ const ep01Profile=ep.n===1?'<section class="reader-visual" aria-label="Dhika character reference"><h3>Dhika — Episode 01 visual profile</h3><p>Age: 29 · Height: 5 ft 6 in · Weight: 56 kg</p><p>Proposed fictional bust–waist–hip: 36–28–38 inches (not measured from a photograph; not original source canon).</p><p>Visual reference: brunette hair, expressive face, naturally curvy build. Outfits are illustrative.</p>'+['dhika-ep01-portrait.webp','dhika-reference-saree.webp','dhika-reference-black-dress.webp','dhika-reference-white-top.webp'].map(name=>'<figure class="reader-visual"><img src="./Society-Wives/assets/dhika-ep01/'+name+'" loading="lazy" alt="Dhika visual reference" onerror="this.closest(\'figure\').remove()"></figure>').join("")+'</section>':"";
+ el("reader-body").innerHTML=ep01Profile+ep.passages.map(p=>{
   const mark=q&&p.txt.toLocaleLowerCase().includes(q.toLocaleLowerCase());
   // Image insertions are additive. Source text is never shortened or reworded.
   const image=ep.n!==4?"":p.raw.includes("As soon as Dhika opened the door")
