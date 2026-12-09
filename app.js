@@ -162,7 +162,7 @@ function card(x){
  const tags=[...new Set([...p.tags,...(other?.tags||[])])].slice(0,7).map(t=>'<span class="pill'+(t==="psychological"?" mental":"")+'">'+esc(t)+"</span>").join("");
  const url=DOC+"?tab="+encodeURIComponent(ep.tabId);
  const secondary=other?'<div class="quote-line" style="margin-top:13px;padding-top:11px;border-top:1px dashed #40546a"><span class="line-id">'+other.id.split("-").pop()+'</span><p class="raw-line">'+hilite(other.raw,f.phrase)+'</p></div>':"";
- return '<article class="result-card"><div class="result-head"><div><span class="episode-chip">'+ep.id+'</span> <span class="episode-text">'+esc(ep.title)+'</span></div><span class="evidence">'+esc(x.evidence)+'</span></div><div class="result-body"><div class="quote-line"><span class="line-id">'+p.id.split("-").pop()+'</span><p class="raw-line">'+hilite(p.raw,f.phrase)+'</p></div>'+secondary+'<div class="pills">'+tags+'</div><div id="ctx-'+x.uiId+'" class="quote-context hidden"></div><div class="result-foot"><div><button class="text-button" data-context="'+p.id+'" data-area="ctx-'+x.uiId+'">+ Source context</button> · <button class="text-button" data-reader-link="'+ep.n+'">Read full episode</button></div><div><a href="'+url+'" target="_blank" rel="noopener">Google Doc ↗</a> '+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Forum post ↗</a>':"")+'</div></div></div></article>';
+ return '<article class="result-card"><div class="result-head"><div><span class="episode-chip">'+ep.id+'</span> <span class="episode-text">'+esc(ep.title)+'</span></div><span class="evidence">'+esc(x.evidence)+'</span></div><div class="result-body"><div class="quote-line"><span class="line-id">'+p.id.split("-").pop()+'</span><p class="raw-line">'+hilite(p.raw,f.phrase)+'</p></div>'+secondary+'<div class="pills">'+tags+'</div><div id="ctx-'+x.uiId+'" class="quote-context hidden"></div><div class="result-foot"><div><button class="text-button" data-context="'+p.id+'" data-area="ctx-'+x.uiId+'">+ Source context</button> · <button class="text-button" data-reader-link="'+ep.n+'">Read full episode</button></div><div>'+(p.offset==null?'':'<a href="'+url+'" target="_blank" rel="noopener">Google Doc ↗</a> ')+''+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener">Forum post ↗</a>':"")+'</div></div></div></article>';
 }
 function renderResults(){
  el("results").innerHTML=results.length?results.slice(0,limit).map(card).join(""):'<div class="no-results"><h3>No matching source lines</h3><p>Try broader pair evidence or remove topic and reference filters. No encounter is invented when a match is absent.</p></div>';
@@ -199,7 +199,7 @@ function reader(){
  const ep=library.find(e=>e.n===episodeNumber)||library[0];
  const q=el("reader-find").value.trim();
  el("reader-number").textContent=ep.id;el("reader-title").textContent=ep.title;
- el("reader-detail").textContent=ep.passages.length+" original paragraphs · "+ep.parts+" parts · exact Google Docs text";
+ el("reader-detail").textContent=ep.passages.length+" source paragraphs · "+ep.parts+" parts · "+(ep.recoveredForumPart?"Google Docs archive + recovered forum post":"exact Google Docs text");
  const ep01Profile=ep.n===1?'<section class="reader-visual" aria-label="Dhika character reference"><h3>Dhika — Episode 01 visual profile</h3><p>Age: 29 · Height: 5 ft 6 in · Weight: 56 kg</p><p>Proposed fictional bust–waist–hip: 36–28–38 inches (not measured from a photograph; not original source canon).</p><p>Visual reference: brunette hair, expressive face, naturally curvy build. Outfits are illustrative.</p>'+['dhika-ep01-portrait.webp','dhika-reference-saree.webp','dhika-reference-black-dress.webp','dhika-reference-white-top.webp'].map(name=>'<figure class="reader-visual"><img src="./Society-Wives/assets/dhika-ep01/'+name+'" loading="lazy" alt="Dhika visual reference" onerror="this.closest(\'figure\').remove()"></figure>').join("")+'</section>':"";
  el("reader-body").innerHTML=ep01Profile+ep.passages.map(p=>{
   const mark=q&&p.txt.toLocaleLowerCase().includes(q.toLocaleLowerCase());
@@ -226,12 +226,12 @@ function network(){
   items.push({b,count,counts:p.counts,eps:p.episodes.map(x=>"EP"+String(x).padStart(2,"0"))});
  }
  items.sort((x,y)=>y.count-x.count||x.b.localeCompare(y.b));
- el("network-summary").innerHTML='<div class="network-info"><strong>Relationship evidence, not inferred encounters.</strong> Direct co-mentions, consecutive speaker turns, and third-party discussion are indexed separately. The Twins label requires the literal collective word or BOTH brothers named in one paragraph. Ron is not automatically the same person as John.</div>';
+ el("network-summary").innerHTML='<div class="network-info"><strong>Relationship evidence, not inferred encounters.</strong> The recovered EP26 Part 2 is available in the reader and broad text search; the original relationship index has not been extended to it. Direct co-mentions, consecutive speaker turns, and third-party discussion are indexed separately. The Twins label requires the literal collective word or BOTH brothers named in one paragraph. Ron is not automatically the same person as John.</div>';
  el("network-grid").innerHTML=items.map(x=>'<button class="network-card" data-other="'+x.b+'"><div class="pair">'+caps(a)+' <strong>×</strong> '+caps(x.b)+'</div><div class="count">'+x.count.toLocaleString()+' evidence entries · '+x.eps.length+' episodes</div><div class="episodes">Same paragraph: '+x.counts.coMention+' · Speaker exchange: '+x.counts.speakerExchange+' · Third-party: '+x.counts.thirdPartyDiscussion+' · Review: '+(x.counts.sceneTransitionCandidate||0)+'<br>'+esc(x.eps.slice(0,14).join(" · "))+(x.eps.length>14?" · …":"")+'</div></button>').join("");
 }
 async function start(){
  try{
-  const [response,pairResponse]=await Promise.all([fetch("./data/corpus.json",{cache:"no-cache"}),fetch("./data/pair_evidence_v2.json",{cache:"no-cache"})]);
+  const [response,pairResponse,ep26Part2Response]=await Promise.all([fetch("./data/corpus.json",{cache:"no-cache"}),fetch("./data/pair_evidence_v2.json",{cache:"no-cache"}),fetch("./data/EP26_Part2_story.txt",{cache:"no-cache"}).catch(()=>null)]);
   // Episode reading requires only corpus.json. An optional pair index outage
   // must never prevent readers from opening original episodes.
   if(!response.ok)throw Error("Archive HTTP "+response.status);
@@ -243,6 +243,19 @@ async function start(){
     else console.warn("Pair index integrity check failed; original episodes remain available");
    }catch(error){console.warn("Pair index parse failed; original episodes remain available",error);}
   }else console.warn("Pair index HTTP "+pairResponse.status+"; original episodes remain available");
+  // Append the recovered forum post without changing any original archive paragraph IDs.
+  if(ep26Part2Response?.ok){
+   try{
+    const source=await ep26Part2Response.text();
+    const rows=source.split(/\r?\n/).map(line=>line.match(/^EP26P2 L(\d+) (.*)$/)).filter(Boolean);
+    const ep=data.episodes.find(e=>e.n===26);
+    if(!ep||rows.length!==118||rows.some((row,i)=>Number(row[1])!==i+1))throw Error("EP26 Part 2 source numbering mismatch");
+    const url="https://xossipy.com/thread-45358-post-4815494.html";
+    ep.lines.push(["Part 2: Raj's Birthday Party\n",null,null],["Source: "+url+"\n",null,url],...rows.map(row=>[row[2]+"\n",null,url]));
+    ep.parts+=1;
+    ep.recoveredForumPart=true;
+   }catch(error){console.warn("EP26 Part 2 could not be loaded",error);}
+  }else console.warn("EP26 Part 2 source unavailable");
   library=parseArchive(data);
   if(library.length!==41)throw Error("Incomplete archive: "+library.length+" episodes");
   el("loading").classList.add("hidden");el("search-view").classList.remove("hidden");
