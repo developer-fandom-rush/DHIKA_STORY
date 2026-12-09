@@ -226,12 +226,18 @@ function network(){
   items.push({b,count,counts:p.counts,eps:p.episodes.map(x=>"EP"+String(x).padStart(2,"0"))});
  }
  items.sort((x,y)=>y.count-x.count||x.b.localeCompare(y.b));
- el("network-summary").innerHTML='<div class="network-info"><strong>Relationship evidence, not inferred encounters.</strong> The recovered EP26 Part 2 is available in the reader and broad text search; the original relationship index has not been extended to it. Direct co-mentions, consecutive speaker turns, and third-party discussion are indexed separately. The Twins label requires the literal collective word or BOTH brothers named in one paragraph. Ron is not automatically the same person as John.</div>';
+ el("network-summary").innerHTML='<div class="network-info"><strong>Relationship evidence, not inferred encounters.</strong> The recovered EP26, EP27 and EP28 forum parts are available in the reader and broad text search; the original relationship index has not been extended to them. Direct co-mentions, consecutive speaker turns, and third-party discussion are indexed separately. The Twins label requires the literal collective word or BOTH brothers named in one paragraph. Ron is not automatically the same person as John.</div>';
  el("network-grid").innerHTML=items.map(x=>'<button class="network-card" data-other="'+x.b+'"><div class="pair">'+caps(a)+' <strong>×</strong> '+caps(x.b)+'</div><div class="count">'+x.count.toLocaleString()+' evidence entries · '+x.eps.length+' episodes</div><div class="episodes">Same paragraph: '+x.counts.coMention+' · Speaker exchange: '+x.counts.speakerExchange+' · Third-party: '+x.counts.thirdPartyDiscussion+' · Review: '+(x.counts.sceneTransitionCandidate||0)+'<br>'+esc(x.eps.slice(0,14).join(" · "))+(x.eps.length>14?" · …":"")+'</div></button>').join("");
 }
 async function start(){
  try{
-  const [response,pairResponse,ep26Part2Response]=await Promise.all([fetch("./data/corpus.json",{cache:"no-cache"}),fetch("./data/pair_evidence_v2.json",{cache:"no-cache"}),fetch("./data/EP26_Part2_story.txt",{cache:"no-cache"}).catch(()=>null)]);
+  // Recovered forum posts that are missing from the Google Docs archive. Each is appended after the episode's last original paragraph.
+  const RECOVERED_PARTS=[
+   {n:26,prefix:"EP26P2",file:"EP26_Part2_story.txt",rows:118,title:"Part 2: Raj's Birthday Party",url:"https://xossipy.com/thread-45358-post-4815494.html"},
+   {n:27,prefix:"EP27P2",file:"EP27_Part2_story.txt",rows:166,title:"Part 2: Movie date with Chotu; drenching cheeks",url:"https://xossipy.com/thread-45358-post-4825938.html"},
+   {n:28,prefix:"EP28P2",file:"EP28_Part2_story.txt",rows:105,title:"Part 2: Sexcapades with the twins part 2 - Day 1 (continued)",url:"https://xossipy.com/thread-45358-post-4845311.html"}
+  ];
+  const [response,pairResponse,...recoveredResponses]=await Promise.all([fetch("./data/corpus.json",{cache:"no-cache"}),fetch("./data/pair_evidence_v2.json",{cache:"no-cache"}),...RECOVERED_PARTS.map(part=>fetch("./data/"+part.file,{cache:"no-cache"}).catch(()=>null))]);
   // Episode reading requires only corpus.json. An optional pair index outage
   // must never prevent readers from opening original episodes.
   if(!response.ok)throw Error("Archive HTTP "+response.status);
@@ -243,19 +249,22 @@ async function start(){
     else console.warn("Pair index integrity check failed; original episodes remain available");
    }catch(error){console.warn("Pair index parse failed; original episodes remain available",error);}
   }else console.warn("Pair index HTTP "+pairResponse.status+"; original episodes remain available");
-  // Append the recovered forum post without changing any original archive paragraph IDs.
-  if(ep26Part2Response?.ok){
-   try{
-    const source=await ep26Part2Response.text();
-    const rows=source.split(/\r?\n/).map(line=>line.match(/^EP26P2 L(\d+) (.*)$/)).filter(Boolean);
-    const ep=data.episodes.find(e=>e.n===26);
-    if(!ep||rows.length!==118||rows.some((row,i)=>Number(row[1])!==i+1))throw Error("EP26 Part 2 source numbering mismatch");
-    const url="https://xossipy.com/thread-45358-post-4815494.html";
-    ep.lines.push(["Part 2: Raj's Birthday Party\n",null,null],["Source: "+url+"\n",null,url],...rows.map(row=>[row[2]+"\n",null,url]));
-    ep.parts+=1;
-    ep.recoveredForumPart=true;
-   }catch(error){console.warn("EP26 Part 2 could not be loaded",error);}
-  }else console.warn("EP26 Part 2 source unavailable");
+  // Append the recovered forum posts without changing any original archive paragraph IDs.
+  for(const [k,part] of RECOVERED_PARTS.entries()){
+   const partResponse=recoveredResponses[k];
+   if(partResponse?.ok){
+    try{
+     const source=await partResponse.text();
+     const rowPattern=new RegExp("^"+part.prefix+" L(\\d+) (.*)$");
+     const rows=source.split(/\r?\n/).map(line=>line.match(rowPattern)).filter(Boolean);
+     const ep=data.episodes.find(e=>e.n===part.n);
+     if(!ep||rows.length!==part.rows||rows.some((row,i)=>Number(row[1])!==i+1))throw Error("EP"+part.n+" Part 2 source numbering mismatch");
+     ep.lines.push([part.title+"\n",null,null],["Source: "+part.url+"\n",null,part.url],...rows.map(row=>[row[2]+"\n",null,part.url]));
+     ep.parts+=1;
+     ep.recoveredForumPart=true;
+    }catch(error){console.warn("EP"+part.n+" Part 2 could not be loaded",error);}
+   }else console.warn("EP"+part.n+" Part 2 source unavailable");
+  }
   library=parseArchive(data);
   if(library.length!==41)throw Error("Incomplete archive: "+library.length+" episodes");
   el("loading").classList.add("hidden");el("search-view").classList.remove("hidden");
