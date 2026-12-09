@@ -25,7 +25,7 @@ let library=[],index=new Map(),results=[],limit=50,episodeNumber=1,PAIR_INDEX=nu
 function kind(ep,i,s){
  const t=s.trim();if(!i)return "heading";
  if(ep.n===1&&i>=1&&i<=4)return "note";
- if(/^Part\s*\d+:/i.test(t))return "part";
+ if(/^Part\s*\d+[A-Za-z]?:/i.test(t))return "part";
  if(/^Source:\s*https?:\/\//i.test(t))return "source";
  if(!t)return "blank";
  if(/^[-=+*_]{9,}$/.test(t))return "separator";
@@ -226,7 +226,7 @@ function network(){
   items.push({b,count,counts:p.counts,eps:p.episodes.map(x=>"EP"+String(x).padStart(2,"0"))});
  }
  items.sort((x,y)=>y.count-x.count||x.b.localeCompare(y.b));
- el("network-summary").innerHTML='<div class="network-info"><strong>Relationship evidence, not inferred encounters.</strong> The recovered EP26, EP27 and EP28 forum parts are available in the reader and broad text search; the original relationship index has not been extended to them. Direct co-mentions, consecutive speaker turns, and third-party discussion are indexed separately. The Twins label requires the literal collective word or BOTH brothers named in one paragraph. Ron is not automatically the same person as John.</div>';
+ el("network-summary").innerHTML='<div class="network-info"><strong>Relationship evidence, not inferred encounters.</strong> The recovered EP23 Part 1B, EP26, EP27 and EP28 forum parts are available in the reader and broad text search; the original relationship index has not been extended to them. Direct co-mentions, consecutive speaker turns, and third-party discussion are indexed separately. The Twins label requires the literal collective word or BOTH brothers named in one paragraph. Ron is not automatically the same person as John.</div>';
  el("network-grid").innerHTML=items.map(x=>'<button class="network-card" data-other="'+x.b+'"><div class="pair">'+caps(a)+' <strong>×</strong> '+caps(x.b)+'</div><div class="count">'+x.count.toLocaleString()+' evidence entries · '+x.eps.length+' episodes</div><div class="episodes">Same paragraph: '+x.counts.coMention+' · Speaker exchange: '+x.counts.speakerExchange+' · Third-party: '+x.counts.thirdPartyDiscussion+' · Review: '+(x.counts.sceneTransitionCandidate||0)+'<br>'+esc(x.eps.slice(0,14).join(" · "))+(x.eps.length>14?" · …":"")+'</div></button>').join("");
 }
 async function start(){
@@ -235,7 +235,9 @@ async function start(){
   const RECOVERED_PARTS=[
    {n:26,prefix:"EP26P2",file:"EP26_Part2_story.txt",rows:118,title:"Part 2: Raj's Birthday Party",url:"https://xossipy.com/thread-45358-post-4815494.html"},
    {n:27,prefix:"EP27P2",file:"EP27_Part2_story.txt",rows:166,title:"Part 2: Movie date with Chotu; drenching cheeks",url:"https://xossipy.com/thread-45358-post-4825938.html"},
-   {n:28,prefix:"EP28P2",file:"EP28_Part2_story.txt",rows:105,title:"Part 2: Sexcapades with the twins part 2 - Day 1 (continued)",url:"https://xossipy.com/thread-45358-post-4845311.html"}
+   {n:28,prefix:"EP28P2",file:"EP28_Part2_story.txt",rows:105,title:"Part 2: Sexcapades with the twins part 2 - Day 1 (continued)",url:"https://xossipy.com/thread-45358-post-4845311.html"},
+   // EP23 Part 1B (forum post #520) belongs chronologically between EP23 Part 1 and Part 2, but it is appended at the end of EP23 so the archive paragraph indexes used by pair_evidence_v2.json do not shift.
+   {n:23,prefix:"EP23P1B",file:"EP23_Part1B_story.txt",rows:251,title:"Part 1B: Swiss Day 5 night (forum post #520; chronologically between Part 1 and Part 2)",url:"https://xossipy.com/thread-45358-post-4772554.html"}
   ];
   const [response,pairResponse,...recoveredResponses]=await Promise.all([fetch("./data/corpus.json",{cache:"no-cache"}),fetch("./data/pair_evidence_v2.json",{cache:"no-cache"}),...RECOVERED_PARTS.map(part=>fetch("./data/"+part.file,{cache:"no-cache"}).catch(()=>null))]);
   // Episode reading requires only corpus.json. An optional pair index outage
@@ -258,7 +260,7 @@ async function start(){
      const rowPattern=new RegExp("^"+part.prefix+" L(\\d+) (.*)$");
      const rows=source.split(/\r?\n/).map(line=>line.match(rowPattern)).filter(Boolean);
      const ep=data.episodes.find(e=>e.n===part.n);
-     if(!ep||rows.length!==part.rows||rows.some((row,i)=>Number(row[1])!==i+1))throw Error("EP"+part.n+" Part 2 source numbering mismatch");
+     if(!ep||rows.length!==part.rows||rows.some((row,i)=>Number(row[1])!==i+1))throw Error("EP"+part.n+" recovered part source numbering mismatch");
      ep.lines.push([part.title+"\n",null,null],["Source: "+part.url+"\n",null,part.url],...rows.map(row=>[row[2]+"\n",null,part.url]));
      ep.parts+=1;
      ep.recoveredForumPart=true;
