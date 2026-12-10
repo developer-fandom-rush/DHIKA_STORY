@@ -1,0 +1,463 @@
+{
+  "schema_version": 1,
+  "as_of": "2026-12-10",
+  "scope": "Recovery tracking metadata only. No story text, no placeholder manuscript, no UI integration. Do not count entries as recovered manuscripts.",
+  "source_instructions": "https://docs.google.com/document/d/1k5b1ADYnSDfA-TplGco1rGciRKYinolRoLMqBY7j0kM/edit?tab=t.0",
+  "corpus_blob_sha": "1b2e5df29c6b20fb1a9bd014b5430db6650c097f",
+  "counts": {
+    "pending": 23,
+    "post_headers_verified": 3,
+    "manuscripts_imported": 0
+  },
+  "pending": [
+    {
+      "episode": 29,
+      "post_number": null,
+      "pid": 4849624,
+      "forum_page": 42,
+      "source_url": "https://xossipy.com/thread-45358-post-4849624.html",
+      "anchor": {
+        "after_original_paragraph": "EP29-P0315",
+        "after_missing_pid": null,
+        "before_original_part": "EP29-P0322",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 30,
+      "post_number": 915,
+      "pid": 4875741,
+      "forum_page": 46,
+      "source_url": "https://xossipy.com/thread-45358-post-4875741.html",
+      "anchor": {
+        "after_original_paragraph": "EP30-P0301",
+        "after_missing_pid": null,
+        "before_original_part": null,
+        "before_next_episode": 31,
+        "placement_status": "continuation_header_verified"
+      },
+      "source_verification": {
+        "status": "post_header_seen",
+        "author": "DevilMayCare",
+        "published": "2022-07-21",
+        "forum_page_url": "https://xossipy.com/thread-45358-post-4860692.html",
+        "header_line": 876
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 30,
+      "post_number": 916,
+      "pid": 4880909,
+      "forum_page": 46,
+      "source_url": "https://xossipy.com/thread-45358-post-4880909.html",
+      "anchor": {
+        "after_original_paragraph": "EP30-P0301",
+        "after_missing_pid": 4875741,
+        "before_original_part": null,
+        "before_next_episode": 31,
+        "placement_status": "continuation_header_verified"
+      },
+      "source_verification": {
+        "status": "post_header_seen",
+        "author": "DevilMayCare",
+        "published": "2022-07-21",
+        "forum_page_url": "https://xossipy.com/thread-45358-post-4860692.html",
+        "header_line": 1238
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 32,
+      "post_number": 1039,
+      "pid": 4936125,
+      "forum_page": 52,
+      "source_url": "https://xossipy.com/thread-45358-post-4936125.html",
+      "anchor": {
+        "after_original_paragraph": "EP32-P0241",
+        "after_missing_pid": null,
+        "before_original_part": "EP32-P0248",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 33,
+      "post_number": 1085,
+      "pid": 4957587,
+      "forum_page": 55,
+      "source_url": "https://xossipy.com/thread-45358-post-4957587.html",
+      "anchor": {
+        "after_original_paragraph": "EP33-P0198",
+        "after_missing_pid": null,
+        "before_original_part": "EP33-P0205",
+        "before_next_episode": null,
+        "placement_status": "continuation_header_verified"
+      },
+      "source_verification": {
+        "status": "post_header_seen",
+        "author": "DevilMayCare",
+        "published": "2022-09-18",
+        "forum_page_url": "https://xossipy.com/thread-45358-post-4940334.html",
+        "header_line": 463
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 34,
+      "post_number": 1163,
+      "pid": 4964579,
+      "forum_page": 59,
+      "source_url": "https://xossipy.com/thread-45358-post-4964579.html",
+      "anchor": {
+        "after_original_paragraph": "EP34-P0277",
+        "after_missing_pid": null,
+        "before_original_part": "EP34-P0284",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 34,
+      "post_number": 1164,
+      "pid": 4981808,
+      "forum_page": 59,
+      "source_url": "https://xossipy.com/thread-45358-post-4981808.html",
+      "anchor": {
+        "after_original_paragraph": "EP34-P0277",
+        "after_missing_pid": 4964579,
+        "before_original_part": "EP34-P0284",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 35,
+      "post_number": 1217,
+      "pid": 4988844,
+      "forum_page": 61,
+      "source_url": "https://xossipy.com/thread-45358-post-4988844.html",
+      "anchor": {
+        "after_original_paragraph": "EP35-P0267",
+        "after_missing_pid": null,
+        "before_original_part": "EP35-P0274",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 36,
+      "post_number": 1296,
+      "pid": 5023044,
+      "forum_page": 65,
+      "source_url": "https://xossipy.com/thread-45358-post-5023044.html",
+      "anchor": {
+        "after_original_paragraph": "EP36-P0181",
+        "after_missing_pid": null,
+        "before_original_part": null,
+        "before_next_episode": 37,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 36,
+      "post_number": 1297,
+      "pid": 5024505,
+      "forum_page": 65,
+      "source_url": "https://xossipy.com/thread-45358-post-5024505.html",
+      "anchor": {
+        "after_original_paragraph": "EP36-P0181",
+        "after_missing_pid": 5023044,
+        "before_original_part": null,
+        "before_next_episode": 37,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 36,
+      "post_number": 1298,
+      "pid": 5025451,
+      "forum_page": 65,
+      "source_url": "https://xossipy.com/thread-45358-post-5025451.html",
+      "anchor": {
+        "after_original_paragraph": "EP36-P0181",
+        "after_missing_pid": 5024505,
+        "before_original_part": null,
+        "before_next_episode": 37,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 37,
+      "post_number": 1367,
+      "pid": 5058125,
+      "forum_page": 69,
+      "source_url": "https://xossipy.com/thread-45358-post-5058125.html",
+      "anchor": {
+        "after_original_paragraph": "EP37-P0246",
+        "after_missing_pid": null,
+        "before_original_part": "EP37-P0253",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 37,
+      "post_number": 1368,
+      "pid": 5069236,
+      "forum_page": 69,
+      "source_url": "https://xossipy.com/thread-45358-post-5069236.html",
+      "anchor": {
+        "after_original_paragraph": "EP37-P0246",
+        "after_missing_pid": 5058125,
+        "before_original_part": "EP37-P0253",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 38,
+      "post_number": 1476,
+      "pid": 5101564,
+      "forum_page": 74,
+      "source_url": "https://xossipy.com/thread-45358-post-5101564.html",
+      "anchor": {
+        "after_original_paragraph": "EP38-P0420",
+        "after_missing_pid": null,
+        "before_original_part": "EP38-P0427",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 38,
+      "post_number": 1477,
+      "pid": 5125477,
+      "forum_page": 74,
+      "source_url": "https://xossipy.com/thread-45358-post-5125477.html",
+      "anchor": {
+        "after_original_paragraph": "EP38-P0420",
+        "after_missing_pid": 5101564,
+        "before_original_part": "EP38-P0427",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 39,
+      "post_number": 1561,
+      "pid": 5177892,
+      "forum_page": 79,
+      "source_url": "https://xossipy.com/thread-45358-post-5177892.html",
+      "anchor": {
+        "after_original_paragraph": "EP39-P0191",
+        "after_missing_pid": null,
+        "before_original_part": "EP39-P0198",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 39,
+      "post_number": 1562,
+      "pid": 5191936,
+      "forum_page": 79,
+      "source_url": "https://xossipy.com/thread-45358-post-5191936.html",
+      "anchor": {
+        "after_original_paragraph": "EP39-P0191",
+        "after_missing_pid": 5177892,
+        "before_original_part": "EP39-P0198",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 39,
+      "post_number": 1563,
+      "pid": 5192042,
+      "forum_page": 79,
+      "source_url": "https://xossipy.com/thread-45358-post-5192042.html",
+      "anchor": {
+        "after_original_paragraph": "EP39-P0191",
+        "after_missing_pid": 5191936,
+        "before_original_part": "EP39-P0198",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 40,
+      "post_number": 1676,
+      "pid": 5218485,
+      "forum_page": 84,
+      "source_url": "https://xossipy.com/thread-45358-post-5218485.html",
+      "anchor": {
+        "after_original_paragraph": "EP40-P0171",
+        "after_missing_pid": null,
+        "before_original_part": null,
+        "before_next_episode": 41,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 41,
+      "post_number": 1723,
+      "pid": 5257298,
+      "forum_page": 87,
+      "source_url": "https://xossipy.com/thread-45358-post-5257298.html",
+      "anchor": {
+        "after_original_paragraph": "EP41-P0159",
+        "after_missing_pid": null,
+        "before_original_part": "EP41-P0166",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 41,
+      "post_number": 1724,
+      "pid": 5257385,
+      "forum_page": 87,
+      "source_url": "https://xossipy.com/thread-45358-post-5257385.html",
+      "anchor": {
+        "after_original_paragraph": "EP41-P0159",
+        "after_missing_pid": 5257298,
+        "before_original_part": "EP41-P0166",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 41,
+      "post_number": 1725,
+      "pid": 5273296,
+      "forum_page": 87,
+      "source_url": "https://xossipy.com/thread-45358-post-5273296.html",
+      "anchor": {
+        "after_original_paragraph": "EP41-P0159",
+        "after_missing_pid": 5257385,
+        "before_original_part": "EP41-P0166",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    },
+    {
+      "episode": 41,
+      "post_number": 1726,
+      "pid": 5273511,
+      "forum_page": 87,
+      "source_url": "https://xossipy.com/thread-45358-post-5273511.html",
+      "anchor": {
+        "after_original_paragraph": "EP41-P0159",
+        "after_missing_pid": 5273296,
+        "before_original_part": "EP41-P0166",
+        "before_next_episode": null,
+        "placement_status": "proposed_from_archive_gap"
+      },
+      "source_verification": {
+        "status": "not_independently_verified"
+      },
+      "manuscript_status": "not_imported",
+      "ui_status": "not_integrated"
+    }
+  ]
+}
