@@ -47,6 +47,20 @@ function parseArchive(data){
    const recovered=ordered.splice(start,count);
    ordered.splice(before,0,...recovered);
   }
+  // Supplemental blocks are appended in storage to preserve every original paragraph ID.
+  // Present them at the text-anchored boundaries in source order.
+  if(ep.referenceInsertions?.length){
+   const groups=new Map();
+   for(const ins of ep.referenceInsertions){
+    if(!groups.has(ins.before))groups.set(ins.before,[]);
+    groups.get(ins.before).push(ins);
+   }
+   ordered.length=0;
+   for(let i=0;i<=ep.referenceOriginalCount;i++){
+    for(const ins of groups.get(i)||[])ordered.push(...archivePassages.slice(ins.start,ins.start+ins.count));
+    if(i<ep.referenceOriginalCount)ordered.push(archivePassages[i]);
+   }
+  }
   ordered.forEach((p,i)=>p.i=i);
   const record={...ep,passages:ordered,archivePassages};
   ordered.forEach(p=>index.set(p.id,{ep:record,p}));
@@ -208,7 +222,7 @@ function reader(){
  const ep=library.find(e=>e.n===episodeNumber)||library[0];
  const q=el("reader-find").value.trim();
  el("reader-number").textContent=ep.id;el("reader-title").textContent=ep.title;
- el("reader-detail").textContent=ep.passages.length+" source paragraphs · "+ep.parts+" parts · "+(ep.recoveredForumPart?"Google Docs archive + recovered forum post":"exact Google Docs text");
+ el("reader-detail").textContent=ep.passages.length+" source paragraphs · "+ep.parts+" parts · "+(ep.referenceRecovery?"Google Docs archive + recovered reference text":ep.recoveredForumPart?"Google Docs archive + recovered forum post":"exact Google Docs text");
  const ep01Profile=ep.n===1?'<section class="reader-visual" aria-label="Dhika character reference"><h3>Dhika — Episode 01 visual profile</h3><p>Age: 29 · Height: 5 ft 6 in · Weight: 56 kg</p><p>Proposed fictional bust–waist–hip: 36–28–38 inches (not measured from a photograph; not original source canon).</p><p>Visual reference: brunette hair, expressive face, naturally curvy build. Outfits are illustrative.</p>'+['dhika-ep01-portrait.webp','dhika-reference-saree.webp','dhika-reference-black-dress.webp','dhika-reference-white-top.webp'].map(name=>'<figure class="reader-visual"><img src="./Society-Wives/assets/dhika-ep01/'+name+'" loading="lazy" alt="Dhika visual reference" onerror="this.closest(\'figure\').remove()"></figure>').join("")+'</section>':"";
  const partNav=ep.recoveredForumPart?'<nav aria-label="Episode parts" style="display:flex;gap:12px;flex-wrap:wrap;padding:12px 0">'+ep.passages.filter(p=>p.kind==="part").map(p=>'<button type="button" class="text-button" data-part-jump="'+p.id+'">'+esc(p.txt.split(":")[0])+'</button>').join("")+'</nav>':"";
  el("reader-body").innerHTML=partNav+ep01Profile+ep.passages.map(p=>{
@@ -240,8 +254,40 @@ function network(){
   items.push({b,count,counts:p.counts,eps:p.episodes.map(x=>"EP"+String(x).padStart(2,"0"))});
  }
  items.sort((x,y)=>y.count-x.count||x.b.localeCompare(y.b));
- el("network-summary").innerHTML='<div class="network-info"><strong>Relationship evidence, not inferred encounters.</strong> The recovered EP23 Part 1B, EP26, EP27 and EP28 forum parts are available in the reader and broad text search; the original relationship index has not been extended to them. Direct co-mentions, consecutive speaker turns, and third-party discussion are indexed separately. The Twins label requires the literal collective word or BOTH brothers named in one paragraph. Ron is not automatically the same person as John.</div>';
+ el("network-summary").innerHTML='<div class="network-info"><strong>Relationship evidence, not inferred encounters.</strong> Recovered source portions are available in the reader and broad text search; the original relationship index has not been extended to them. Direct co-mentions, consecutive speaker turns, and third-party discussion are indexed separately. The Twins label requires the literal collective word or BOTH brothers named in one paragraph. Ron is not automatically the same person as John.</div>';
  el("network-grid").innerHTML=items.map(x=>'<button class="network-card" data-other="'+x.b+'"><div class="pair">'+caps(a)+' <strong>×</strong> '+caps(x.b)+'</div><div class="count">'+x.count.toLocaleString()+' evidence entries · '+x.eps.length+' episodes</div><div class="episodes">Same paragraph: '+x.counts.coMention+' · Speaker exchange: '+x.counts.speakerExchange+' · Third-party: '+x.counts.thirdPartyDiscussion+' · Review: '+(x.counts.sceneTransitionCandidate||0)+'<br>'+esc(x.eps.slice(0,14).join(" · "))+(x.eps.length>14?" · …":"")+'</div></button>').join("");
+}
+function applyReferenceSync(data,sync){
+ if(sync?.schema_version!==1||!Array.isArray(sync.blocks))throw Error("Invalid reference recovery data");
+ const byEpisode=new Map();
+ const ids=new Set();
+ for(const block of sync.blocks){
+  const ep=data.episodes.find(e=>e.n===block.episode);
+  const before=block.before_original_zero_based;
+  if(!ep||ep.recoveredInsertion||ep.recoveredForumPart||ep.lines.length!==block.original_episode_row_count||
+     !Number.isInteger(before)||before<1||before>ep.lines.length||
+     !Array.isArray(block.lines)||!block.lines.length||block.lines.some(line=>typeof line!=="string")||
+     typeof block.label!=="string"||typeof block.source_url!=="string"||ids.has(block.id))
+    throw Error("Invalid recovery anchor: "+block.id);
+  ids.add(block.id);
+  if(!byEpisode.has(ep))byEpisode.set(ep,[]);
+  byEpisode.get(ep).push(block);
+ }
+ // Validate the entire manifest before mutating any episode.
+ for(const [ep,blocks] of byEpisode){
+  ep.referenceOriginalCount=ep.lines.length;
+  ep.referenceInsertions=[];
+  for(const block of blocks){
+   const start=ep.lines.length;
+   const source=block.source_url;
+   const rows=[[block.label+"\n",null,null],["Source: "+source+"\n",null,source],...block.lines.map(line=>[line+"\n",null,source])];
+   ep.lines.push(...rows);
+   ep.referenceInsertions.push({start,count:rows.length,before:block.before_original_zero_based});
+   ep.parts+=1;
+  }
+  ep.recoveredForumPart=true;
+  ep.referenceRecovery=true;
+ }
 }
 async function start(){
  try{
@@ -286,6 +332,11 @@ async function start(){
     }catch(error){console.warn("EP"+part.n+" Part 2 could not be loaded",error);}
    }else console.warn("EP"+part.n+" Part 2 source unavailable");
   }
+  try{
+   const syncResponse=await fetch("./data/source_sync.json",{cache:"no-cache"});
+   if(!syncResponse.ok)throw Error("Reference sync HTTP "+syncResponse.status);
+   applyReferenceSync(data,await syncResponse.json());
+  }catch(error){console.warn("Supplemental reference unavailable; original archive preserved",error);}
   library=parseArchive(data);
   if(library.length!==41)throw Error("Incomplete archive: "+library.length+" episodes");
   el("loading").classList.add("hidden");el("search-view").classList.remove("hidden");

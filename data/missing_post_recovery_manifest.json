@@ -1,13 +1,17 @@
 {
   "schema_version": 1,
   "as_of": "2026-12-10",
-  "scope": "Recovery tracking metadata only. No story text, no placeholder manuscript, no UI integration. Do not count entries as recovered manuscripts.",
+  "scope": "Recovery tracking metadata. Imported reference text and reader placement are recorded separately in data/source_sync.json. Original forum post boundaries remain independently unverified.",
   "source_instructions": "https://docs.google.com/document/d/1k5b1ADYnSDfA-TplGco1rGciRKYinolRoLMqBY7j0kM/edit?tab=t.0",
   "corpus_blob_sha": "1b2e5df29c6b20fb1a9bd014b5430db6650c097f",
   "counts": {
     "pending": 23,
     "post_headers_verified": 3,
-    "manuscripts_imported": 0
+    "manuscripts_imported": 3,
+    "pending_forum_verification": 23,
+    "reference_mapped_pids": 23,
+    "reference_blocks": 29,
+    "reference_groups_imported": 23
   },
   "pending": [
     {
@@ -26,8 +30,20 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-09"
+        ],
+        "source_ranges": [
+          [
+            7111,
+            7271
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 30,
@@ -49,8 +65,20 @@
         "forum_page_url": "https://xossipy.com/thread-45358-post-4860692.html",
         "header_line": 876
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-10"
+        ],
+        "source_ranges": [
+          [
+            7662,
+            7950
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 30,
@@ -72,8 +100,20 @@
         "forum_page_url": "https://xossipy.com/thread-45358-post-4860692.html",
         "header_line": 1238
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-10"
+        ],
+        "source_ranges": [
+          [
+            7662,
+            7950
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 32,
@@ -91,8 +131,20 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-11"
+        ],
+        "source_ranges": [
+          [
+            8392,
+            8524
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 33,
@@ -114,8 +166,20 @@
         "forum_page_url": "https://xossipy.com/thread-45358-post-4940334.html",
         "header_line": 463
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "existing_numbered_file_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-12"
+        ],
+        "source_ranges": [
+          [
+            8750,
+            8832
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 34,
@@ -133,8 +197,20 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "existing_numbered_file_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-13"
+        ],
+        "source_ranges": [
+          [
+            9250,
+            9521
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 34,
@@ -152,8 +228,20 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "existing_numbered_file_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-14"
+        ],
+        "source_ranges": [
+          [
+            9529,
+            9576
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 35,
@@ -171,8 +259,20 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-15"
+        ],
+        "source_ranges": [
+          [
+            9930,
+            10082
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 36,
@@ -190,8 +290,30 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-16",
+          "SYNC-17",
+          "SYNC-18"
+        ],
+        "source_ranges": [
+          [
+            10293,
+            10465
+          ],
+          [
+            10473,
+            10617
+          ],
+          [
+            10625,
+            10797
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 36,
@@ -209,8 +331,30 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-16",
+          "SYNC-17",
+          "SYNC-18"
+        ],
+        "source_ranges": [
+          [
+            10293,
+            10465
+          ],
+          [
+            10473,
+            10617
+          ],
+          [
+            10625,
+            10797
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 36,
@@ -228,8 +372,30 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-16",
+          "SYNC-17",
+          "SYNC-18"
+        ],
+        "source_ranges": [
+          [
+            10293,
+            10465
+          ],
+          [
+            10473,
+            10617
+          ],
+          [
+            10625,
+            10797
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 37,
@@ -247,8 +413,20 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-20"
+        ],
+        "source_ranges": [
+          [
+            11027,
+            11291
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 37,
@@ -266,8 +444,20 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-20"
+        ],
+        "source_ranges": [
+          [
+            11027,
+            11291
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 38,
@@ -285,8 +475,25 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-21",
+          "SYNC-22"
+        ],
+        "source_ranges": [
+          [
+            11825,
+            12045
+          ],
+          [
+            12053,
+            12232
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 38,
@@ -304,8 +511,25 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-21",
+          "SYNC-22"
+        ],
+        "source_ranges": [
+          [
+            11825,
+            12045
+          ],
+          [
+            12053,
+            12232
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 39,
@@ -323,8 +547,25 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-23",
+          "SYNC-24"
+        ],
+        "source_ranges": [
+          [
+            12461,
+            12563
+          ],
+          [
+            12571,
+            12692
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 39,
@@ -342,8 +583,25 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-23",
+          "SYNC-24"
+        ],
+        "source_ranges": [
+          [
+            12461,
+            12563
+          ],
+          [
+            12571,
+            12692
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 39,
@@ -361,8 +619,25 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-23",
+          "SYNC-24"
+        ],
+        "source_ranges": [
+          [
+            12461,
+            12563
+          ],
+          [
+            12571,
+            12692
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 40,
@@ -380,8 +655,20 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-25"
+        ],
+        "source_ranges": [
+          [
+            12918,
+            13101
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 41,
@@ -399,8 +686,30 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-26",
+          "SYNC-27",
+          "SYNC-28"
+        ],
+        "source_ranges": [
+          [
+            13245,
+            13391
+          ],
+          [
+            13399,
+            13699
+          ],
+          [
+            13707,
+            13796
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 41,
@@ -418,8 +727,30 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-26",
+          "SYNC-27",
+          "SYNC-28"
+        ],
+        "source_ranges": [
+          [
+            13245,
+            13391
+          ],
+          [
+            13399,
+            13699
+          ],
+          [
+            13707,
+            13796
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 41,
@@ -437,8 +768,30 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-26",
+          "SYNC-27",
+          "SYNC-28"
+        ],
+        "source_ranges": [
+          [
+            13245,
+            13391
+          ],
+          [
+            13399,
+            13699
+          ],
+          [
+            13707,
+            13796
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     },
     {
       "episode": 41,
@@ -456,8 +809,32 @@
       "source_verification": {
         "status": "not_independently_verified"
       },
-      "manuscript_status": "not_imported",
-      "ui_status": "not_integrated"
+      "manuscript_status": "reference_text_group_imported",
+      "ui_status": "integrated_in_reader_source",
+      "reference_recovery": {
+        "block_ids": [
+          "SYNC-26",
+          "SYNC-27",
+          "SYNC-28"
+        ],
+        "source_ranges": [
+          [
+            13245,
+            13391
+          ],
+          [
+            13399,
+            13699
+          ],
+          [
+            13707,
+            13796
+          ]
+        ],
+        "boundary_status": "independent forum verification pending"
+      }
     }
-  ]
+  ],
+  "reference_sync_file": "data/source_sync.json",
+  "reference_source_blob_sha": "53ddc17ea405b25b01e431d6b09f7755bc9e16a4"
 }

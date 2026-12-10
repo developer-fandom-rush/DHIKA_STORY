@@ -25,3 +25,28 @@ assert.equal(record.archivePassages[298].id,"EP23-P0299");
 assert.ok(record.passages.every((p,i)=>p.i===i));
 assert.equal(new Set(record.passages.map(p=>p.id)).size,record.passages.length);
 console.log("PASS: EP23 chronological display, stable IDs and evidence pointers");
+
+const syncData=JSON.parse(fs.readFileSync("data/source_sync.json","utf8"));
+const syncedCorpus=JSON.parse(fs.readFileSync("data/corpus.json","utf8"));
+const original=JSON.parse(JSON.stringify(syncedCorpus));
+vm.runInContext("this.applyReferenceSyncForTest=applyReferenceSync;",ctx);
+ctx.applyReferenceSyncForTest(syncedCorpus,syncData);
+const synced=ctx.parseArchiveForTest(syncedCorpus);
+assert.equal(synced.length,41);
+assert.equal(new Set(syncData.blocks.flatMap(b=>b.forum_pid_candidates)).size,23);
+for(const ep of original.episodes){
+ const record=synced.find(r=>r.n===ep.n);
+ const oldIds=Array.from(record.archivePassages.slice(0,ep.lines.length),p=>p.id);
+ assert.deepEqual(oldIds,ep.lines.map((_,i)=>ep.id+"-P"+String(i+1).padStart(4,"0")));
+ assert.equal(new Set(Array.from(record.passages,p=>p.id)).size,record.passages.length);
+ assert.ok(record.passages.every((p,i)=>p.i===i));
+ for(const block of syncData.blocks.filter(b=>b.episode===ep.n)){
+  const heading=record.passages.findIndex(p=>p.txt===block.label);
+  assert.ok(heading>=0,block.id);
+  const body=Array.from(record.passages.slice(heading+2,heading+2+block.lines.length),p=>p.raw);
+  assert.deepEqual(body,block.lines.map(s=>s+"\n"),block.id);
+  if(block.before_original_paragraph)assert.ok(heading<record.passages.findIndex(p=>p.id===block.before_original_paragraph),block.id);
+  if(block.after_original_paragraph)assert.ok(heading>record.passages.findIndex(p=>p.id===block.after_original_paragraph),block.id);
+ }
+}
+console.log("PASS: reference recovery preserves original IDs and exact recovered line order");
