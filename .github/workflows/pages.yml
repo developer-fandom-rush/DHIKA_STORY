@@ -69,7 +69,7 @@ jobs:
           # The source-backed Dhika reader is embedded from the repository root.
           mkdir -p .preview-site/DHIKA_STORY/data
           cp index.html app.js styles.css .preview-site/DHIKA_STORY/
-          cp data/corpus.json data/pair_evidence_v2.json data/EP23_Part1B_story.txt data/EP26_Part2_story.txt data/EP27_Part2_story.txt data/EP28_Part2_story.txt data/source_sync.json .preview-site/DHIKA_STORY/data/
+          cp data/corpus.json data/pair_evidence_v2.json data/source_sync.json data/EP23_Part1B_story.txt data/EP26_Part2_story.txt data/EP27_Part2_story.txt data/EP28_Part2_story.txt data/source_sync.json .preview-site/DHIKA_STORY/data/
           mkdir -p .preview-site/DHIKA_STORY/Society-Wives
           rsync -a --exclude='/ui/' Society-Wives/ .preview-site/DHIKA_STORY/Society-Wives/
           cp -a Society-Wives/ui/dist/. .preview-site/DHIKA_STORY/Society-Wives/
@@ -116,9 +116,10 @@ jobs:
           cp index.html app.js styles.css _site/
           # The original Dhika reader needs BOTH data files to initialize.
           # Missing pair_evidence_v2.json causes the whole episode reader to fail.
-          cp data/corpus.json data/pair_evidence_v2.json data/EP23_Part1B_story.txt data/EP26_Part2_story.txt data/EP27_Part2_story.txt data/EP28_Part2_story.txt data/source_sync.json _site/data/
+          cp data/corpus.json data/pair_evidence_v2.json data/source_sync.json data/EP23_Part1B_story.txt data/EP26_Part2_story.txt data/EP27_Part2_story.txt data/EP28_Part2_story.txt data/source_sync.json _site/data/
           test -s _site/data/corpus.json
           test -s _site/data/pair_evidence_v2.json
+          test -s _site/data/source_sync.json
           test -s _site/data/EP23_Part1B_story.txt
           test -s _site/data/EP26_Part2_story.txt
           test -s _site/data/EP27_Part2_story.txt
