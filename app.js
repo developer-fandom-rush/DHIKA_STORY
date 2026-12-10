@@ -222,7 +222,7 @@ function reader(){
  const ep=library.find(e=>e.n===episodeNumber)||library[0];
  const q=el("reader-find").value.trim();
  el("reader-number").textContent=ep.id;el("reader-title").textContent=ep.title;
- el("reader-detail").textContent=ep.passages.length+" source paragraphs · "+ep.parts+" parts · "+(ep.referenceRecovery?"Google Docs archive + recovered reference text":ep.recoveredForumPart?"Google Docs archive + recovered forum post":"exact Google Docs text");
+ el("reader-detail").textContent=ep.passages.length+" source paragraphs · "+ep.parts+" parts · "+(ep.standaloneReference?"Recovered reference text · source EP69":ep.referenceRecovery?"Google Docs archive + recovered reference text":ep.recoveredForumPart?"Google Docs archive + recovered forum post":"exact Google Docs text");
  const ep01Profile=ep.n===1?'<section class="reader-visual" aria-label="Dhika character reference"><h3>Dhika — Episode 01 visual profile</h3><p>Age: 29 · Height: 5 ft 6 in · Weight: 56 kg</p><p>Proposed fictional bust–waist–hip: 36–28–38 inches (not measured from a photograph; not original source canon).</p><p>Visual reference: brunette hair, expressive face, naturally curvy build. Outfits are illustrative.</p>'+['dhika-ep01-portrait.webp','dhika-reference-saree.webp','dhika-reference-black-dress.webp','dhika-reference-white-top.webp'].map(name=>'<figure class="reader-visual"><img src="./Society-Wives/assets/dhika-ep01/'+name+'" loading="lazy" alt="Dhika visual reference" onerror="this.closest(\'figure\').remove()"></figure>').join("")+'</section>':"";
  const partNav=ep.recoveredForumPart?'<nav aria-label="Episode parts" style="display:flex;gap:12px;flex-wrap:wrap;padding:12px 0">'+ep.passages.filter(p=>p.kind==="part").map(p=>'<button type="button" class="text-button" data-part-jump="'+p.id+'">'+esc(p.txt.split(":")[0])+'</button>').join("")+'</nav>':"";
  el("reader-body").innerHTML=partNav+ep01Profile+ep.passages.map(p=>{
@@ -261,6 +261,7 @@ function applyReferenceSync(data,sync){
  if(sync?.schema_version!==1||!Array.isArray(sync.blocks))throw Error("Invalid reference recovery data");
  const byEpisode=new Map();
  const ids=new Set();
+ let nextEpisode=null;
  for(const block of sync.blocks){
   const ep=data.episodes.find(e=>e.n===block.episode);
   const before=block.before_original_zero_based;
@@ -270,6 +271,13 @@ function applyReferenceSync(data,sync){
      typeof block.label!=="string"||typeof block.source_url!=="string"||ids.has(block.id))
     throw Error("Invalid recovery anchor: "+block.id);
   ids.add(block.id);
+  // Reference EP69 is the start of a separate episode in the local numbering.
+  if(block.id==="SYNC-29"){
+   if(block.episode!==41||block.source_raw_first_line!==13917||block.source_raw_last_line!==14045||block.lines.length!==129||nextEpisode||data.episodes.some(e=>e.n===42))throw Error("Invalid EP42 source mapping");
+   const title="Mexico Day 1 — Exciting Adventures - Part 1: The Beginning";
+   nextEpisode={n:42,id:"EP42",title,tabId:null,parts:1,referenceRecovery:true,standaloneReference:true,lines:[["EP 42 — "+title+"\n",null,null],["Source: "+block.source_url+"\n",null,block.source_url],...block.lines.map(line=>[line+"\n",null,block.source_url])]};
+   continue;
+  }
   if(!byEpisode.has(ep))byEpisode.set(ep,[]);
   byEpisode.get(ep).push(block);
  }
@@ -288,6 +296,7 @@ function applyReferenceSync(data,sync){
   ep.recoveredForumPart=true;
   ep.referenceRecovery=true;
  }
+ if(nextEpisode)data.episodes.push(nextEpisode);
 }
 async function start(){
  try{
@@ -338,7 +347,7 @@ async function start(){
    applyReferenceSync(data,await syncResponse.json());
   }catch(error){console.warn("Supplemental reference unavailable; original archive preserved",error);}
   library=parseArchive(data);
-  if(library.length!==41)throw Error("Incomplete archive: "+library.length+" episodes");
+  if(library.length!==41&&library.length!==42)throw Error("Incomplete archive: "+library.length+" episodes");
   el("loading").classList.add("hidden");el("search-view").classList.remove("hidden");
   setup();
   const ep=(location.hash.match(/episode=(\d+)/)||[])[1];

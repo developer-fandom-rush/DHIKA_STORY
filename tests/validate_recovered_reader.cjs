@@ -32,7 +32,13 @@ const original=JSON.parse(JSON.stringify(syncedCorpus));
 vm.runInContext("this.applyReferenceSyncForTest=applyReferenceSync;",ctx);
 ctx.applyReferenceSyncForTest(syncedCorpus,syncData);
 const synced=ctx.parseArchiveForTest(syncedCorpus);
-assert.equal(synced.length,41);
+assert.equal(synced.length,42);
+const mexicoBlock=syncData.blocks.find(b=>b.id==="SYNC-29");
+const mexico=synced.find(r=>r.n===42);
+assert.equal(mexico.id,"EP42");
+assert.ok(mexico.title.includes("Mexico Day 1"));
+assert.deepEqual(Array.from(mexico.passages.slice(2),p=>p.raw),mexicoBlock.lines.map(s=>s+"\n"));
+assert.ok(!synced.find(r=>r.n===41).passages.some(p=>p.txt===mexicoBlock.label));
 assert.equal(new Set(syncData.blocks.flatMap(b=>b.forum_pid_candidates)).size,23);
 for(const ep of original.episodes){
  const record=synced.find(r=>r.n===ep.n);
@@ -40,7 +46,7 @@ for(const ep of original.episodes){
  assert.deepEqual(oldIds,ep.lines.map((_,i)=>ep.id+"-P"+String(i+1).padStart(4,"0")));
  assert.equal(new Set(Array.from(record.passages,p=>p.id)).size,record.passages.length);
  assert.ok(record.passages.every((p,i)=>p.i===i));
- for(const block of syncData.blocks.filter(b=>b.episode===ep.n)){
+ for(const block of syncData.blocks.filter(b=>b.episode===ep.n&&b.id!=="SYNC-29")){
   const heading=record.passages.findIndex(p=>p.txt===block.label);
   assert.ok(heading>=0,block.id);
   const body=Array.from(record.passages.slice(heading+2,heading+2+block.lines.length),p=>p.raw);
