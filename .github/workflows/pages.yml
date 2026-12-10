@@ -114,6 +114,10 @@ jobs:
         run: |
           mkdir -p _site/data
           cp index.html app.js styles.css _site/
+          # Publish the optional standalone dashboard when its HTML is present.
+          if [ -s dhika_dashboard_EP42.html ]; then
+            cp dhika_dashboard_EP42.html _site/dhika_dashboard_EP42.html
+          fi
           # The original Dhika reader needs BOTH data files to initialize.
           # Missing pair_evidence_v2.json causes the whole episode reader to fail.
           cp data/corpus.json data/pair_evidence_v2.json data/source_sync.json data/EP23_Part1B_story.txt data/EP26_Part2_story.txt data/EP27_Part2_story.txt data/EP28_Part2_story.txt data/source_sync.json _site/data/
