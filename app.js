@@ -39,8 +39,17 @@ function parseArchive(data){
    if(p.chars.includes("bantu")&&p.chars.includes("bobby")&&!p.chars.includes("twins"))p.chars.push("twins");
    return p;
   });
-  const record={...ep,passages};
-  passages.forEach(p=>index.set(p.id,{ep:record,p}));
+  // Keep the archive's storage order for evidence pointers and its stable IDs.
+  const archivePassages=passages;
+  const ordered=archivePassages.slice();
+  if(ep.recoveredInsertion){
+   const {start,count,before}=ep.recoveredInsertion;
+   const recovered=ordered.splice(start,count);
+   ordered.splice(before,0,...recovered);
+  }
+  ordered.forEach((p,i)=>p.i=i);
+  const record={...ep,passages:ordered,archivePassages};
+  ordered.forEach(p=>index.set(p.id,{ep:record,p}));
   return record;
  });
 }
@@ -125,7 +134,7 @@ function search(){
   const add=(items,evidence)=>{
    for(const row of items){
     const ep=library.find(e=>e.n===row[0]);if(!ep)continue;
-    const p=ep.passages[row[1]],other=row.length>2?ep.passages[row[2]]:null;
+    const p=ep.archivePassages[row[1]],other=row.length>2?ep.archivePassages[row[2]]:null;
     if(!p||p.kind!=="story"||!scope(ep,p,other))continue;
     results.push({ep,p,other,evidence});
    }
@@ -201,7 +210,8 @@ function reader(){
  el("reader-number").textContent=ep.id;el("reader-title").textContent=ep.title;
  el("reader-detail").textContent=ep.passages.length+" source paragraphs · "+ep.parts+" parts · "+(ep.recoveredForumPart?"Google Docs archive + recovered forum post":"exact Google Docs text");
  const ep01Profile=ep.n===1?'<section class="reader-visual" aria-label="Dhika character reference"><h3>Dhika — Episode 01 visual profile</h3><p>Age: 29 · Height: 5 ft 6 in · Weight: 56 kg</p><p>Proposed fictional bust–waist–hip: 36–28–38 inches (not measured from a photograph; not original source canon).</p><p>Visual reference: brunette hair, expressive face, naturally curvy build. Outfits are illustrative.</p>'+['dhika-ep01-portrait.webp','dhika-reference-saree.webp','dhika-reference-black-dress.webp','dhika-reference-white-top.webp'].map(name=>'<figure class="reader-visual"><img src="./Society-Wives/assets/dhika-ep01/'+name+'" loading="lazy" alt="Dhika visual reference" onerror="this.closest(\'figure\').remove()"></figure>').join("")+'</section>':"";
- el("reader-body").innerHTML=ep01Profile+ep.passages.map(p=>{
+ const partNav=ep.recoveredForumPart?'<nav aria-label="Episode parts" style="display:flex;gap:12px;flex-wrap:wrap;padding:12px 0">'+ep.passages.filter(p=>p.kind==="part").map(p=>'<button type="button" class="text-button" data-part-jump="'+p.id+'">'+esc(p.txt.split(":")[0])+'</button>').join("")+'</nav>':"";
+ el("reader-body").innerHTML=partNav+ep01Profile+ep.passages.map(p=>{
   const mark=q&&p.txt.toLocaleLowerCase().includes(q.toLocaleLowerCase());
   // Image insertions are additive. Source text is never shortened or reworded.
   const image=ep.n!==4?"":p.raw.includes("As soon as Dhika opened the door")
@@ -210,6 +220,10 @@ function reader(){
    ?'<figure class="reader-visual"><img src="./Society-Wives/assets/dhika-ep04/dhika-ep04-lemon-juice.jpg" loading="lazy" alt="Dhika offering a lemon drink to Chotu, EP04 visual interpretation"><figcaption>Dhika · Episode 04 — Lemon juice</figcaption></figure>':"";
   return '<div class="reader-line'+(p.kind==="note"?" note":p.kind==="part"?" part":mark?" matched":"")+'" id="'+p.id+'"><span class="num">'+p.id.split("-").pop()+'</span><div class="source-text">'+hilite(p.raw,q)+'</div>'+(p.url?'<a href="'+esc(p.url)+'" target="_blank" rel="noopener" title="Original source">↗</a>':'<span></span>')+'</div>'+image;
  }).join("");
+ el("reader-body").querySelectorAll("[data-part-jump]").forEach(button=>button.addEventListener("click",()=>{
+  const target=document.getElementById(button.dataset.partJump);
+  if(target){history.replaceState(null,"","#episode="+ep.n+"&paragraph="+target.id);target.scrollIntoView({behavior:"smooth",block:"start"});}
+ }));
 }
 function exportEpisode(){
  const ep=library.find(e=>e.n===episodeNumber);
@@ -236,8 +250,8 @@ async function start(){
    {n:26,prefix:"EP26P2",file:"EP26_Part2_story.txt",rows:118,title:"Part 2: Raj's Birthday Party",url:"https://xossipy.com/thread-45358-post-4815494.html"},
    {n:27,prefix:"EP27P2",file:"EP27_Part2_story.txt",rows:166,title:"Part 2: Movie date with Chotu; drenching cheeks",url:"https://xossipy.com/thread-45358-post-4825938.html"},
    {n:28,prefix:"EP28P2",file:"EP28_Part2_story.txt",rows:105,title:"Part 2: Sexcapades with the twins part 2 - Day 1 (continued)",url:"https://xossipy.com/thread-45358-post-4845311.html"},
-   // EP23 Part 1B (forum post #520) belongs chronologically between EP23 Part 1 and Part 2, but it is appended at the end of EP23 so the archive paragraph indexes used by pair_evidence_v2.json do not shift.
-   {n:23,prefix:"EP23P1B",file:"EP23_Part1B_story.txt",rows:251,title:"Part 1B: Swiss Day 5 night (forum post #520; chronologically between Part 1 and Part 2)",url:"https://xossipy.com/thread-45358-post-4772554.html"}
+   // EP23 Part 1B is stored at the end to preserve IDs, then displayed before the original Part 2.
+   {n:23,prefix:"EP23P1B",file:"EP23_Part1B_story.txt",rows:251,beforePart:2,title:"Part 1B: Swiss Day 5 night (forum post #520)",url:"https://xossipy.com/thread-45358-post-4772554.html"}
   ];
   const [response,pairResponse,...recoveredResponses]=await Promise.all([fetch("./data/corpus.json",{cache:"no-cache"}),fetch("./data/pair_evidence_v2.json",{cache:"no-cache"}),...RECOVERED_PARTS.map(part=>fetch("./data/"+part.file,{cache:"no-cache"}).catch(()=>null))]);
   // Episode reading requires only corpus.json. An optional pair index outage
@@ -261,6 +275,11 @@ async function start(){
      const rows=source.split(/\r?\n/).map(line=>line.match(rowPattern)).filter(Boolean);
      const ep=data.episodes.find(e=>e.n===part.n);
      if(!ep||rows.length!==part.rows||rows.some((row,i)=>Number(row[1])!==i+1))throw Error("EP"+part.n+" recovered part source numbering mismatch");
+     if(part.beforePart){
+      const before=ep.lines.findIndex(row=>row[0].startsWith("Part "+part.beforePart+":"));
+      if(before<0)throw Error("Recovered part insertion heading missing");
+      ep.recoveredInsertion={start:ep.lines.length,count:rows.length+2,before};
+     }
      ep.lines.push([part.title+"\n",null,null],["Source: "+part.url+"\n",null,part.url],...rows.map(row=>[row[2]+"\n",null,part.url]));
      ep.parts+=1;
      ep.recoveredForumPart=true;
