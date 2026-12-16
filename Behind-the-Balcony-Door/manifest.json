@@ -21,6 +21,15 @@
         {
           "image": "images/ankita.webp",
           "caption": "Ankita — Episode 01 visual"
+        },
+        {
+          "image": "images/references/ankita-original-morning.png",
+          "label": "Existing Jan 1 visual (archived original)",
+          "caption": "Ankita — Existing Jan 1 visual (archived original)",
+          "sourcePath": "Society-Wives/assets/ankita-2026-01-01-morning.png",
+          "sourceSha": "d0552ec6f187e59247e266c78f91548f7502a4fd",
+          "sourceRef": "9d10065267d612df2b2549ed05c2c2768b37e599",
+          "referenceOnly": true
         }
       ]
     },
@@ -32,6 +41,24 @@
         {
           "image": "images/shivani.webp",
           "caption": "Shivani — Episode 01 visual"
+        },
+        {
+          "image": "images/references/shivani-original-school-portrait.jpg",
+          "label": "Existing college portrait (provisional source)",
+          "caption": "Shivani — Existing college portrait (provisional source)",
+          "sourcePath": "Society-Wives/assets/shivani-2026-01-01-school-portrait.jpg",
+          "sourceSha": "6fe45780026a5f4c0b6a5982996a598cba59cb4e",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
+        },
+        {
+          "image": "images/references/shivani-original-rain-profile.png",
+          "label": "Existing rain profile (archived original)",
+          "caption": "Shivani — Existing rain profile (archived original)",
+          "sourcePath": "Society-Wives/assets/shivani/rain-soaked-profile.png",
+          "sourceSha": "6a5fe1e45288b4c75859eeb2cbd5a06a18cc8388",
+          "sourceRef": "9d10065267d612df2b2549ed05c2c2768b37e599",
+          "referenceOnly": true
         }
       ]
     },
@@ -43,6 +70,15 @@
         {
           "image": "images/taniya.webp",
           "caption": "Taniya — Episode 01 visual"
+        },
+        {
+          "image": "images/references/taniya-original-gym-preview.svg",
+          "label": "Existing user-supplied gym portrait (compact preview)",
+          "caption": "Taniya — Existing user-supplied gym portrait (compact preview)",
+          "sourcePath": "Society-Wives/assets/taniya-2026-01-01-gym-portrait.svg",
+          "sourceSha": "da563146f6a5ffb2a9fba13e743ddff98fd0c350",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
         }
       ]
     },
@@ -54,6 +90,33 @@
         {
           "image": "images/meenakshi.webp",
           "caption": "Meenakshi — Episode 01 visual"
+        },
+        {
+          "image": "images/references/meenakshi-original-diwali.png",
+          "label": "Existing Diwali portrait",
+          "caption": "Meenakshi — Existing Diwali portrait",
+          "sourcePath": "Society-Wives/assets/cast/meenakshi-portrait-diwali.png",
+          "sourceSha": "d747d75095486c5bdb521a9aa351020f119c5b05",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
+        },
+        {
+          "image": "images/references/meenakshi-original-author-elevator.png",
+          "label": "Author-supplied identity reference: elevator",
+          "caption": "Meenakshi — Author-supplied identity reference: elevator",
+          "sourcePath": "Society-Wives/assets/episode-04a-meenakshi/author-face-reference-01-elevator.png",
+          "sourceSha": "45ffe92b725a58f53b7c912a916dddaff5ffcdc2",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
+        },
+        {
+          "image": "images/references/meenakshi-original-author-festive.png",
+          "label": "Author-supplied identity reference: festive",
+          "caption": "Meenakshi — Author-supplied identity reference: festive",
+          "sourcePath": "Society-Wives/assets/episode-04a-meenakshi/author-face-reference-02-sari.png",
+          "sourceSha": "9ee951f23dd44e93042c6d49affa6da9a130eb74",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
         }
       ]
     },
@@ -65,6 +128,42 @@
         {
           "image": "images/shreya.webp",
           "caption": "Shreya — Episode 01 visual"
+        },
+        {
+          "image": "images/references/shreya-original-police-hallway.png",
+          "label": "Existing police hallway portrait",
+          "caption": "Shreya — Existing police hallway portrait",
+          "sourcePath": "Society-Wives/assets/shreya/ep02-police-hallway-portrait.png",
+          "sourceSha": "4005d1bfe2073d0586ebb97780064db08eec7920",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
+        },
+        {
+          "image": "images/references/shreya-original-police-uniform.png",
+          "label": "Existing police uniform portrait",
+          "caption": "Shreya — Existing police uniform portrait",
+          "sourcePath": "Society-Wives/assets/shreya/ep02-police-uniform-portrait.png",
+          "sourceSha": "77e0018ddb43e6339471b49b7c6349e9b87198a6",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
+        },
+        {
+          "image": "images/references/shreya-original-police-station.jpg",
+          "label": "Existing police station portrait",
+          "caption": "Shreya — Existing police station portrait",
+          "sourcePath": "Society-Wives/assets/shreya/shreya-police-station.jpg",
+          "sourceSha": "97db121eb3ad6a5bc1abff0b603d59279d692dd0",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
+        },
+        {
+          "image": "images/references/shreya-original-gym-portrait.jpg",
+          "label": "Existing society gym visual",
+          "caption": "Shreya — Existing society gym visual",
+          "sourcePath": "Society-Wives/assets/shreya/shreya-society-gym.jpg",
+          "sourceSha": "5fa7c9c6a260824d1c608823d1bbe608ac514481",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
         }
       ]
     },
@@ -76,6 +175,15 @@
         {
           "image": "images/soniya.webp",
           "caption": "Soniya — Episode 01 visual"
+        },
+        {
+          "image": "images/references/soniya-original-gym-preview.svg",
+          "label": "Existing user-supplied gym portrait (compact preview)",
+          "caption": "Soniya — Existing user-supplied gym portrait (compact preview)",
+          "sourcePath": "Society-Wives/assets/soniya-2026-01-01-gym-portrait.svg",
+          "sourceSha": "a219577d3b3097a13f7b9192eaeecea4d2cf90b2",
+          "sourceRef": "1bfcb5e001bf0e3228ba45feac9ff9d518349b5f",
+          "referenceOnly": true
         }
       ]
     },
@@ -101,7 +209,11 @@
           "sourceSha": "9dd30d3502e85bda921fd323c1ccc7e1db87e7a4",
           "referenceOnly": true
         }
-      ]
+      ],
+      "previewImage": "images/references/kavya-scene-02.png",
+      "previewCaption": "Kavya — cropped existing EP04A scene reference",
+      "previewFocus": "kavya",
+      "referenceNote": "Recovered scene reference · original solo portrait pending"
     }
   ],
   "illustrations": [
@@ -181,6 +293,14 @@
       "after": "And somewhere on the seventh floor of Tower B,",
       "image": "images/ankita.webp",
       "caption": "The balcony on the seventh floor — Episode 01 visual"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "She lives in Tower A with Rohan, little Tara, and Om, an elderly gentleman who has lived with the fa",
+      "image": "images/references/kavya-scene-02.png",
+      "caption": "Kavya — existing EP04A visual reference (cropped preview; not a Prologue scene).",
+      "previewFocus": "kavya"
     }
   ],
   "referenceCharacters": [
