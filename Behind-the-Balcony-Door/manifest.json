@@ -1,0 +1,17 @@
+{
+  "title":"Behind the Balcony Door",
+  "episodes":[{"id":"episode-01","title":"Episode 01 — Five Doors, One Last Day","file":"episodes/episode-01.json"}],
+  "characters":[
+    {"name":"Ankita","role":"IT Tech Lead","image":"images/ankita.webp"},
+    {"name":"Shivani","role":"Biology lecturer","image":"images/shivani.webp"},
+    {"name":"Taniya","role":"Chartered accountant","image":"images/taniya.webp"},
+    {"name":"Meenakshi","role":"Doctor","image":"images/meenakshi.webp"},
+    {"name":"Shreya","role":"Police inspector","image":"images/shreya.webp"},
+    {"name":"Soniya","role":"Taniya’s cousin","image":"images/soniya.webp"}
+  ],
+  "illustrations":[
+    {"episode":"episode-01","part":"p01","after":"On the seventh floor, a balcony door had slid open.","image":"images/ankita.webp","caption":"Ankita — winter balcony (character illustration)"},
+    {"episode":"episode-01","part":"p06","after":"It was only later, in the doctors' room,","image":"images/meenakshi.webp","caption":"Meenakshi — hospital doctors’ room (character illustration)"},
+    {"episode":"episode-01","part":"p07","after":"On her way past the lock-up,","image":"images/shreya.webp","caption":"Shreya — station corridor (character illustration)"}
+  ]
+}
