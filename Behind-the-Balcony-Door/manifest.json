@@ -1,17 +1,227 @@
 {
-  "title":"Behind the Balcony Door",
-  "episodes":[{"id":"episode-01","title":"Episode 01 — Five Doors, One Last Day","file":"episodes/episode-01.json"}],
-  "characters":[
-    {"name":"Ankita","role":"IT Tech Lead","image":"images/ankita.webp"},
-    {"name":"Shivani","role":"Biology lecturer","image":"images/shivani.webp"},
-    {"name":"Taniya","role":"Chartered accountant","image":"images/taniya.webp"},
-    {"name":"Meenakshi","role":"Doctor","image":"images/meenakshi.webp"},
-    {"name":"Shreya","role":"Police inspector","image":"images/shreya.webp"},
-    {"name":"Soniya","role":"Taniya’s cousin","image":"images/soniya.webp"}
+  "title": "Behind the Balcony Door",
+  "episodes": [
+    {
+      "id": "prologue",
+      "title": "Five Veils of Desire — Prologue",
+      "file": "episodes/prologue.json"
+    },
+    {
+      "id": "episode-01",
+      "title": "Episode 01 — Five Doors, One Last Day",
+      "file": "episodes/episode-01.json"
+    }
   ],
-  "illustrations":[
-    {"episode":"episode-01","part":"p01","after":"On the seventh floor, a balcony door had slid open.","image":"images/ankita.webp","caption":"Ankita — winter balcony (character illustration)"},
-    {"episode":"episode-01","part":"p06","after":"It was only later, in the doctors' room,","image":"images/meenakshi.webp","caption":"Meenakshi — hospital doctors’ room (character illustration)"},
-    {"episode":"episode-01","part":"p07","after":"On her way past the lock-up,","image":"images/shreya.webp","caption":"Shreya — station corridor (character illustration)"}
+  "characters": [
+    {
+      "name": "Ankita",
+      "role": "IT Tech Lead",
+      "image": "images/prologue/ankita.webp",
+      "variants": [
+        {
+          "image": "images/ankita.webp",
+          "caption": "Ankita — Episode 01 visual"
+        }
+      ]
+    },
+    {
+      "name": "Shivani",
+      "role": "Biology lecturer",
+      "image": "images/prologue/shivani.webp",
+      "variants": [
+        {
+          "image": "images/shivani.webp",
+          "caption": "Shivani — Episode 01 visual"
+        }
+      ]
+    },
+    {
+      "name": "Taniya",
+      "role": "Chartered accountant",
+      "image": "images/prologue/taniya.webp",
+      "variants": [
+        {
+          "image": "images/taniya.webp",
+          "caption": "Taniya — Episode 01 visual"
+        }
+      ]
+    },
+    {
+      "name": "Meenakshi",
+      "role": "Doctor",
+      "image": "images/prologue/meenakshi.webp",
+      "variants": [
+        {
+          "image": "images/meenakshi.webp",
+          "caption": "Meenakshi — Episode 01 visual"
+        }
+      ]
+    },
+    {
+      "name": "Shreya",
+      "role": "Police inspector",
+      "image": "images/prologue/shreya.webp",
+      "variants": [
+        {
+          "image": "images/shreya.webp",
+          "caption": "Shreya — Episode 01 visual"
+        }
+      ]
+    },
+    {
+      "name": "Soniya",
+      "role": "Taniya’s cousin",
+      "image": "images/prologue/soniya.webp",
+      "variants": [
+        {
+          "image": "images/soniya.webp",
+          "caption": "Soniya — Episode 01 visual"
+        }
+      ]
+    },
+    {
+      "name": "Kavya",
+      "role": "Shivani’s younger sister",
+      "referencePending": true
+    },
+    {
+      "name": "Kabir",
+      "role": "Ankita’s husband",
+      "referencePending": true
+    },
+    {
+      "name": "Karan",
+      "role": "Kabir’s younger brother",
+      "referencePending": true
+    },
+    {
+      "name": "Aman",
+      "role": "Kabir’s younger brother",
+      "referencePending": true
+    },
+    {
+      "name": "Rajeev",
+      "role": "Ankita’s household elder",
+      "referencePending": true
+    },
+    {
+      "name": "Rohan",
+      "role": "Shivani’s husband",
+      "referencePending": true
+    },
+    {
+      "name": "Om",
+      "role": "Shivani’s household elder",
+      "referencePending": true
+    },
+    {
+      "name": "Aditya",
+      "role": "Taniya’s fiancé",
+      "referencePending": true
+    },
+    {
+      "name": "Rahul",
+      "role": "Soniya’s husband",
+      "referencePending": true
+    },
+    {
+      "name": "Nikhil",
+      "role": "Meenakshi’s husband",
+      "referencePending": true
+    },
+    {
+      "name": "Mohan",
+      "role": "Meenakshi’s household elder",
+      "referencePending": true
+    },
+    {
+      "name": "Vikram",
+      "role": "Shreya’s husband",
+      "referencePending": true
+    },
+    {
+      "name": "Arvind",
+      "role": "Shreya’s household elder",
+      "referencePending": true
+    }
+  ],
+  "illustrations": [
+    {
+      "episode": "episode-01",
+      "part": "p01",
+      "after": "On the seventh floor, a balcony door had slid open.",
+      "image": "images/ankita.webp",
+      "caption": "Ankita — winter balcony (character illustration)"
+    },
+    {
+      "episode": "episode-01",
+      "part": "p06",
+      "after": "It was only later, in the doctors' room,",
+      "image": "images/meenakshi.webp",
+      "caption": "Meenakshi — hospital doctors’ room (character illustration)"
+    },
+    {
+      "episode": "episode-01",
+      "part": "p07",
+      "after": "On her way past the lock-up,",
+      "image": "images/shreya.webp",
+      "caption": "Shreya — station corridor (character illustration)"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "[IMAGE: Ankita]",
+      "image": "images/prologue/ankita.webp",
+      "caption": "Ankita — Prologue portrait"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "[IMAGE: Shivani]",
+      "image": "images/prologue/shivani.webp",
+      "caption": "Shivani — Prologue portrait"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "[IMAGE: Taniya]",
+      "image": "images/prologue/taniya.webp",
+      "caption": "Taniya — Prologue portrait"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "[IMAGE: Meenakshi]",
+      "image": "images/prologue/meenakshi.webp",
+      "caption": "Meenakshi — Prologue portrait"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "[IMAGE: Shreya]",
+      "image": "images/prologue/shreya.webp",
+      "caption": "Shreya — Prologue portrait"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "Behind that gate are four towers",
+      "image": "images/prologue/gulmohar-heights.webp",
+      "caption": "Gulmohar Heights — winter morning"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "Until then, she stays in Tower C with her cousin Soniya,",
+      "image": "images/prologue/soniya.webp",
+      "caption": "Soniya — wedding preparations (character portrait)"
+    },
+    {
+      "episode": "prologue",
+      "part": "p01",
+      "after": "And somewhere on the seventh floor of Tower B,",
+      "image": "images/ankita.webp",
+      "caption": "The balcony on the seventh floor — Episode 01 visual"
+    }
   ]
 }
