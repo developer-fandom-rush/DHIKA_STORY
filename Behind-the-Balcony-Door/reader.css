@@ -12,3 +12,5 @@
 button.kavya-preview{position:relative;aspect-ratio:4/5;overflow:hidden}
 .cast-card button.kavya-preview img,.illustration button.kavya-preview img{position:absolute;display:block;width:337%;height:auto;max-width:none;max-height:none;aspect-ratio:auto;left:-170%;top:-5%;object-fit:unset}
 .illustration:has(.kavya-preview){max-width:260px}.cast-card p.reference-note{margin-top:5px;color:var(--accent)}.audit-link{display:inline-block;font-size:13px;color:var(--accent);margin:0 0 14px}
+
+.gallery-link{display:inline-block;text-decoration:none;background:var(--accent);color:var(--accent-text);border-color:var(--accent);white-space:nowrap}.gallery-link:hover{background:var(--accent);filter:brightness(.95)}.gallery-sidebar{display:block!important;margin-bottom:18px;color:var(--accent);font-weight:650}.tools{gap:7px}@media(max-width:670px){.tools #cast-open{display:none}.brand{max-width:50%}.gallery-link{font-size:11px;padding:8px}}
