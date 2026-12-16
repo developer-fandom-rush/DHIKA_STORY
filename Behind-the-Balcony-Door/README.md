@@ -11,3 +11,5 @@ A self-contained static GitHub Pages reader. This folder does not depend on or m
 - Commit and push to the configured Pages source branch. Once deployment completes, refresh the existing reader URL. Reader content is loaded from JSON with cache disabled.
 
 The Episode 01 file preserves the original episode's 11 part titles and all nonblank paragraphs in their original order. Character illustrations are separate from the original story text.
+
+The character gallery includes a separate `referenceCharacters` library of existing adult female portraits copied verbatim from the repository (source paths and blob SHAs recorded). These reference-only entries do not establish any new appearance in the story; Dhika remains part of a separate story. Missing or unavailable faces are not replaced.

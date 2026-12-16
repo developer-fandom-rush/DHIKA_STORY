@@ -163,5 +163,87 @@
       "image": "images/ankita.webp",
       "caption": "The balcony on the seventh floor — Episode 01 visual"
     }
+  ],
+  "referenceCharacters": [
+    {
+      "name": "Aditi",
+      "role": "Meenakshi circle",
+      "image": "images/references/aditi.png",
+      "sourcePath": "Society-Wives/assets/cast/meenakshi-aditi-resident.png",
+      "sourceSha": "06b2b0850553a83f99d9ef53ab2fc8a892589bc5",
+      "referenceOnly": true
+    },
+    {
+      "name": "Ishita",
+      "role": "Meenakshi circle",
+      "image": "images/references/ishita.png",
+      "sourcePath": "Society-Wives/assets/cast/meenakshi-ishita.png",
+      "sourceSha": "e9d8e0a876f5275944aee16da8411206a928b094",
+      "referenceOnly": true
+    },
+    {
+      "name": "Leena",
+      "role": "Meenakshi circle",
+      "image": "images/references/leena.png",
+      "sourcePath": "Society-Wives/assets/cast/meenakshi-leena.png",
+      "sourceSha": "982bf60eb9a15b5862b88f7f18eacf830c785c9f",
+      "referenceOnly": true
+    },
+    {
+      "name": "Rupa",
+      "role": "Meenakshi circle",
+      "image": "images/references/rupa.png",
+      "sourcePath": "Society-Wives/assets/cast/meenakshi-rupa.png",
+      "sourceSha": "c408eefacdfe2983d6766d9274cbfd20264b9893",
+      "referenceOnly": true
+    },
+    {
+      "name": "Anjali",
+      "role": "Shreya circle",
+      "image": "images/references/anjali.png",
+      "sourcePath": "Society-Wives/assets/cast/shreya-anjali.png",
+      "sourceSha": "a2953b88f731a74f8c2ff7ae996a27cc23e0cdf5",
+      "referenceOnly": true
+    },
+    {
+      "name": "Kavita",
+      "role": "Shreya circle",
+      "image": "images/references/kavita.png",
+      "sourcePath": "Society-Wives/assets/cast/shreya-kavita.png",
+      "sourceSha": "5ffd9fefa64c8eb29e97dbc0c80c1907a0fc06e8",
+      "referenceOnly": true
+    },
+    {
+      "name": "Meera",
+      "role": "Shreya circle",
+      "image": "images/references/meera.png",
+      "sourcePath": "Society-Wives/assets/cast/shreya-meera.png",
+      "sourceSha": "f1275c4a9234629693ae01670b821c16880c3649",
+      "referenceOnly": true
+    },
+    {
+      "name": "Poonam",
+      "role": "Shreya circle",
+      "image": "images/references/poonam.png",
+      "sourcePath": "Society-Wives/assets/cast/shreya-poonam.png",
+      "sourceSha": "4a6aec2dfe52ec5dee3b4d1d0f20355d52feb402",
+      "referenceOnly": true
+    },
+    {
+      "name": "Shruti",
+      "role": "Shreya circle",
+      "image": "images/references/shruti.png",
+      "sourcePath": "Society-Wives/assets/cast/shreya-shruti.png",
+      "sourceSha": "ad76cf44dbf804ef73069b7ec6e1798a7b0de363",
+      "referenceOnly": true
+    },
+    {
+      "name": "Dhika",
+      "role": "Separate Dhika story · reference only",
+      "image": "images/references/dhika.webp",
+      "sourcePath": "Society-Wives/assets/dhika-ep01/dhika-ep01-portrait.webp",
+      "sourceSha": "480e9254fbd7464c2fb25913c8810ae7aa50ca59",
+      "referenceOnly": true
+    }
   ]
 }
