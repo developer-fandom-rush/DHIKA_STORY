@@ -82,7 +82,26 @@
     {
       "name": "Kavya",
       "role": "Shivani’s younger sister",
-      "referencePending": true
+      "referencePending": true,
+      "referencePendingLabel": "Original solo portrait pending",
+      "variants": [
+        {
+          "image": "images/references/kavya-scene-01.png",
+          "label": "Existing Kavya scene 1",
+          "caption": "Kavya (teal kurta) — pre-existing Society Wives EP04A group scene; original solo portrait still unverified",
+          "sourcePath": "Society-Wives/assets/episode-04a-shivani/sc05-dinner-gazes-01.png",
+          "sourceSha": "e2ae5c37a7b4e4378a0df29f2fe3e8fbb4bb3ab6",
+          "referenceOnly": true
+        },
+        {
+          "image": "images/references/kavya-scene-02.png",
+          "label": "Existing Kavya scene 2",
+          "caption": "Kavya (teal kurta) — pre-existing Society Wives EP04A group scene; original solo portrait still unverified",
+          "sourcePath": "Society-Wives/assets/episode-04a-shivani/sc05-dinner-gazes-02.png",
+          "sourceSha": "9dd30d3502e85bda921fd323c1ccc7e1db87e7a4",
+          "referenceOnly": true
+        }
+      ]
     }
   ],
   "illustrations": [
