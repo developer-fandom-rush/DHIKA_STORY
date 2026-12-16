@@ -132,6 +132,9 @@ jobs:
           cp -r Society-Wives _site/
           cp -r Society-Wives/ui/dist/. _site/Society-Wives/
           rm -rf _site/Society-Wives/ui/node_modules _site/Society-Wives/ui/dist
+          # Publish the standalone Balcony reader without changing either existing story reader.
+          cp -r Behind-the-Balcony-Door _site/
+          test -s _site/Behind-the-Balcony-Door/index.html
           touch _site/.nojekyll
 
       - name: Configure GitHub Pages
